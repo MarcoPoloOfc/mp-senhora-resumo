@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senhora — José de Alencar | Guia Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+/* ─── TOKENS ─────────────────────────────── */
+:root{
+  --wine:#5C1A24; --wine-d:#3E1019; --wine-l:#7D2535; --wine-pale:#F9EEF0; --wine-ultra:#FDF5F6;
+  --gold:#B8891E; --gold-l:#D4A830; --gold-pale:#FBF6E8; --gold-bright:#E8C84A;
+  --ink:#1C1410; --ink-s:#3A2E27; --muted:#7A6A5A; --muted-l:#A09080;
+  --parch:#F7F0E3; --parch-d:#EFE5D0; --parch-dd:#E5D8C0;
+  --sage:#2D5A3D; --sage-l:#4A7A58; --sage-pale:#E5F2EA;
+  --border:rgba(92,26,36,.12); --border-s:rgba(92,26,36,.22);
+  --shadow-sm:0 2px 8px rgba(28,20,16,.07);
+  --shadow-md:0 6px 24px rgba(28,20,16,.1);
+  --shadow-lg:0 16px 48px rgba(28,20,16,.14);
+  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:28px; --r-full:999px;
+  --font-d:'Playfair Display',serif;
+  --font-b:'Lora',serif;
+  --font-k:'Nunito',sans-serif;
+  --ease-out:cubic-bezier(.25,.46,.45,.94);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --bg:#F7F0E3; --bg-card:#FFFDF9; --text:#1C1410; --text-s:#3A2E27; --text-m:#7A6A5A;
+  --accent:var(--wine); --accent-pale:var(--wine-pale);
+  --tab-active:var(--wine); --tab-border:var(--wine);
+  --hero-bg:var(--wine-d);
+  --kids-tag-display:none; --adult-display:block;
+}
+
+/* ─── KIDS MODE ─────────────────────────── */
+body.kids{
+  --wine:#D63031; --wine-d:#C0392B; --wine-l:#E17055;
+  --wine-pale:#FFE8E8; --wine-ultra:#FFF0F0;
+  --gold:#FDCB6E; --gold-l:#FD9B1C; --gold-pale:#FFF9E8;
+  --sage:#00B894; --sage-l:#55EFC4; --sage-pale:#E0FFF8;
+  --ink:#2D3436; --ink-s:#636E72; --muted:#636E72; --muted-l:#B2BEC3;
+  --parch:#F0F4FF; --parch-d:#E4EEFF; --parch-dd:#D4E4FF;
+  --border:rgba(0,0,0,.1); --border-s:rgba(0,0,0,.18);
+  --shadow-sm:0 3px 12px rgba(0,0,0,.08);
+  --shadow-md:0 8px 28px rgba(0,0,0,.12);
+  --bg:#F0F4FF; --bg-card:#FFFFFF;
+  --text:#2D3436; --text-s:#636E72; --text-m:#B2BEC3;
+  --accent:var(--wine); --accent-pale:var(--wine-pale);
+  --tab-active:var(--wine); --tab-border:var(--wine);
+  --hero-bg:#2D3436; --r-md:16px; --r-lg:24px; --r-xl:36px;
+  --kids-tag-display:inline-flex; --adult-display:none;
+  font-family:var(--font-k)!important;
+}
+body.kids *{font-family:var(--font-k)!important}
+
+/* ─── BASE ───────────────────────────────── */
+body{
+  font-family:var(--font-b);
+  color:var(--text);
+  background:var(--bg);
+  font-size:14px;
+  line-height:1.6;
+  transition:background .4s var(--ease-out), color .4s var(--ease-out);
+}
+
+/* ─── ANIMATIONS ─────────────────────────── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.88)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes slideInLeft{
+  from{opacity:0;transform:translateX(-14px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes slideInRight{
+  from{opacity:0;transform:translateX(14px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(184,137,30,.4)}50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(184,137,30,0)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes ornamentSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes borderGlow{0%,100%{border-color:rgba(184,137,30,.3)}50%{border-color:rgba(184,137,30,.8)}}
+@keyframes kidsFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+
+.anim-fadeUp{animation:fadeUp .55s var(--ease-out) both}
+.anim-popIn{animation:popIn .45s var(--ease-spring) both}
+.anim-slideL{animation:slideInLeft .45s var(--ease-out) both}
+.anim-slideR{animation:slideInRight .45s var(--ease-out) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.10s}.d3{animation-delay:.15s}
+.d4{animation-delay:.20s}.d5{animation-delay:.25s}.d6{animation-delay:.30s}
+.d7{animation-delay:.35s}.d8{animation-delay:.40s}
+
+/* ─── WRAPPER ────────────────────────────── */
+.wrap{padding:1rem 0 3rem;max-width:960px;margin:0 auto}
+
+/* ─── MODE TOGGLE ────────────────────────── */
+.mode-toggle{
+  display:flex; align-items:center; justify-content:flex-end;
+  gap:10px; margin-bottom:1.25rem;
+  animation:fadeIn .5s .2s both;
+}
+.mode-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:var(--r-full);
+  border:1.5px solid var(--border-s);
+  background:var(--bg-card);
+  cursor:pointer;font-size:13px;font-family:inherit;
+  color:var(--text-s);font-weight:600;
+  transition:all .3s var(--ease-out);
+  box-shadow:var(--shadow-sm);
+  white-space:nowrap;
+}
+.mode-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--accent)}
+.mode-btn .toggle-icon{font-size:18px;transition:transform .3s var(--ease-spring)}
+body.kids .mode-btn .toggle-icon{animation:kidsFloat 2s ease-in-out infinite}
+.mode-label-adult{display:block}
+.mode-label-kids{display:none}
+body.kids .mode-label-adult{display:none}
+body.kids .mode-label-kids{display:block}
+
+/* ─── HERO ────────────────────────────────── */
+.hero{
+  background:var(--hero-bg);
+  border-radius:var(--r-xl);
+  padding:2.5rem 2rem;
+  margin-bottom:1.75rem;
+  position:relative;
+  overflow:hidden;
+  animation:fadeUp .6s var(--ease-out) both;
+  box-shadow:var(--shadow-lg);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(184,137,30,.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 80%, rgba(255,255,255,.04) 0%, transparent 40%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+  background-size:200% 100%;
+  animation:shimmer 3s linear infinite;
+}
+/* decorative pattern */
+.hero-pattern{
+  position:absolute;right:-20px;top:-20px;width:220px;height:220px;
+  opacity:.06;
+  background-image:repeating-linear-gradient(
+    45deg, rgba(255,255,255,1) 0, rgba(255,255,255,1) 1px,
+    transparent 0, transparent 50%);
+  background-size:12px 12px;
+  border-radius:50%;
+}
+.hero-eyebrow{
+  font-family:var(--font-b);font-size:11px;font-weight:400;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-l);margin-bottom:.75rem;
+  animation:fadeUp .5s .1s both;
+  font-style:italic;
+}
+.hero-title{
+  font-family:var(--font-d);font-size:clamp(28px,5vw,42px);
+  font-weight:700;color:#F7F0E3;line-height:1.15;
+  margin-bottom:.5rem;animation:fadeUp .5s .15s both;
+  text-shadow:0 2px 16px rgba(0,0,0,.3);
+}
+.hero-title em{color:var(--gold-l);font-style:italic}
+.hero-sub{
+  font-size:13px;color:rgba(247,240,227,.65);
+  animation:fadeUp .5s .2s both;line-height:1.7;
+  font-family:var(--font-b);
+}
+.hero-tags{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:1.25rem;
+  animation:fadeUp .5s .25s both;
+}
+.htag{
+  font-size:11px;padding:4px 12px;border-radius:var(--r-full);
+  font-weight:600;border:1px solid;letter-spacing:.04em;
+  font-family:var(--font-b);
+}
+.htag-p{background:rgba(184,137,30,.15);color:var(--gold-l);border-color:rgba(184,137,30,.35)}
+.htag-a{background:rgba(247,240,227,.12);color:rgba(247,240,227,.75);border-color:rgba(247,240,227,.2)}
+.htag-t{background:rgba(45,90,61,.3);color:#7EC99A;border-color:rgba(126,201,154,.25)}
+.htag-g{background:rgba(255,255,255,.07);color:rgba(247,240,227,.5);border-color:rgba(255,255,255,.1)}
+
+.hero-stats{
+  display:flex;gap:10px;margin-top:1.5rem;flex-wrap:wrap;
+  animation:fadeUp .5s .3s both;
+}
+.h-stat{
+  background:rgba(255,255,255,.08);border-radius:var(--r-md);
+  padding:10px 16px;border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);flex:1;min-width:100px;
+  transition:background .2s, transform .2s;
+}
+.h-stat:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+.h-stat-n{
+  font-family:var(--font-d);font-size:20px;font-weight:700;
+  color:var(--gold-l);line-height:1;
+}
+.h-stat-l{font-size:11px;color:rgba(247,240,227,.55);margin-top:3px;letter-spacing:.03em}
+
+/* kids hero additions */
+.hero-kids-story{
+  display:none;margin-top:1.25rem;
+  background:rgba(255,255,255,.1);border-radius:var(--r-lg);
+  padding:1rem 1.25rem;border:1px solid rgba(255,255,255,.15);
+  animation:fadeUp .5s .35s both;
+}
+body.kids .hero-kids-story{display:block}
+.hero-kids-story p{
+  font-size:14px;color:rgba(247,240,227,.85);line-height:1.7;
+}
+.hero-kids-story .kids-emoji-row{
+  display:flex;gap:12px;margin-bottom:.75rem;flex-wrap:wrap;
+}
+.kids-emoji-row span{font-size:26px;animation:float 2s ease-in-out infinite}
+.kids-emoji-row span:nth-child(2){animation-delay:.3s}
+.kids-emoji-row span:nth-child(3){animation-delay:.6s}
+.kids-emoji-row span:nth-child(4){animation-delay:.9s}
+
+/* ─── NAV TABS ────────────────────────────── */
+.nav{
+  display:flex;gap:2px;
+  border-bottom:2px solid var(--parch-dd);
+  margin-bottom:1.75rem;overflow-x:auto;
+  animation:fadeIn .4s .3s both;opacity:0;
+  animation-fill-mode:both;
+  scrollbar-width:none;position:relative;
+}
+.nav::-webkit-scrollbar{display:none}
+.nb{
+  white-space:nowrap;font-size:13px;
+  padding:10px 18px;border:none;background:none;
+  cursor:pointer;color:var(--text-m);
+  border-bottom:2.5px solid transparent;
+  margin-bottom:-2px;font-family:inherit;
+  transition:color .25s, border-color .25s, background .25s;
+  border-radius:var(--r-sm) var(--r-sm) 0 0;
+  font-weight:600;letter-spacing:.02em;
+}
+.nb:hover{color:var(--text-s);background:var(--parch-d)}
+.nb.on{color:var(--tab-active);border-bottom-color:var(--tab-border);font-weight:700}
+body.kids .nb{font-size:14px;padding:10px 16px}
+body.kids .nb.on{background:var(--wine-pale)}
+
+/* ─── PANEL ────────────────────────────────── */
+.panel{display:none;animation:fadeUp .35s var(--ease-out) both}
+.panel.on{display:block}
+
+/* ─── SECTION ────────────────────────────── */
+.sec{margin-bottom:2rem}
+.sec-head{
+  display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;
+}
+.sec-label{
+  font-family:var(--font-d);font-size:13px;font-weight:600;
+  color:var(--wine);white-space:nowrap;
+  letter-spacing:.03em;
+}
+body.kids .sec-label{font-size:15px;color:var(--wine)}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--parch-dd),transparent)}
+
+/* ─── CARDS ────────────────────────────────── */
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:1.25rem 1.5rem;
+  margin-bottom:.85rem;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .25s, transform .25s, box-shadow .25s;
+}
+.card:hover{border-color:var(--border-s);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.card-title{
+  font-family:var(--font-d);font-size:15px;font-weight:600;
+  margin-bottom:.5rem;color:var(--text);
+}
+.card-sub{font-size:12px;color:var(--text-m);margin-bottom:.75rem}
+
+/* ─── GRIDS ─────────────────────────────────── */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(2,1fr)}}
+
+/* ─── PART CARDS ─────────────────────────── */
+.part-card{
+  border-radius:var(--r-lg);padding:1.25rem;
+  border:1.5px solid;
+  transition:transform .25s var(--ease-spring), box-shadow .25s;
+  cursor:default;animation:popIn .45s var(--ease-spring) both;
+  position:relative;overflow:hidden;
+}
+.part-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.part-card:hover{transform:translateY(-4px) scale(1.01);box-shadow:var(--shadow-md)}
+.pc1{background:linear-gradient(145deg,#EEEDFE,#F5F3FF);border-color:#AFA9EC}
+.pc1::before{background:linear-gradient(90deg,#534AB7,#7F77DD)}
+.pc2{background:linear-gradient(145deg,#E1F5EE,#EDFBF5);border-color:#5DCAA5}
+.pc2::before{background:linear-gradient(90deg,#0F6E56,#5DCAA5)}
+.pc3{background:linear-gradient(145deg,#FAEEDA,#FEF6E8);border-color:#EF9F27}
+.pc3::before{background:linear-gradient(90deg,#854F0B,#EF9F27)}
+.pc4{background:linear-gradient(145deg,#E6F1FB,#EEF5FD);border-color:#85B7EB}
+.pc4::before{background:linear-gradient(90deg,#185FA5,#378ADD)}
+.pt{
+  font-family:var(--font-b);font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;opacity:.6;
+}
+.pn{
+  font-family:var(--font-d);font-size:22px;font-weight:700;
+  margin-bottom:8px;line-height:1.1;
+}
+.ps{font-size:12px;line-height:1.6;color:var(--text-s)}
+.pc1 .pt,.pc1 .pn,.pc1 .ps{color:#26215C}
+.pc2 .pt,.pc2 .pn,.pc2 .ps{color:#04342C}
+.pc3 .pt,.pc3 .pn,.pc3 .ps{color:#412402}
+.pc4 .pt,.pc4 .pn,.pc4 .ps{color:#042C53}
+.pc1 .pn{color:#534AB7}.pc2 .pn{color:#0F6E56}.pc3 .pn{color:#854F0B}.pc4 .pn{color:#185FA5}
+.part-emoji{font-size:24px;margin-bottom:.5rem;display:none}
+body.kids .part-emoji{display:block}
+
+/* ─── TIMELINE ────────────────────────────── */
+.tl-wrap{position:relative;padding-left:28px}
+.tl-item{
+  position:relative;padding-bottom:1.75rem;
+  animation:slideInLeft .45s var(--ease-out) both;
+}
+.tl-item::before{
+  content:'';position:absolute;left:-19px;top:20px;bottom:0;
+  width:1.5px;
+  background:linear-gradient(180deg,var(--parch-dd),transparent);
+}
+.tl-item:last-child::before{display:none}
+.tl-dot{
+  width:16px;height:16px;border-radius:50%;
+  position:absolute;left:-26px;top:4px;
+  border:2px solid var(--bg);
+  box-shadow:0 0 0 2px currentColor;
+  animation:pulse 2.5s ease infinite;
+}
+.dot-p{background:#7F77DD;color:#7F77DD;animation-delay:.2s}
+.dot-a{background:#EF9F27;color:#EF9F27;animation-delay:.5s}
+.dot-r{background:#E24B4A;color:#E24B4A;animation-delay:.8s}
+.dot-t{background:#1D9E75;color:#1D9E75;animation-delay:1.1s}
+.dot-g{background:#888780;color:#888780;animation-delay:1.4s}
+.dot-b{background:#378ADD;color:#378ADD;animation-delay:.3s}
+.tl-tag{
+  font-size:10px;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;margin-bottom:4px;
+}
+.tag-p{color:#534AB7}.tag-a{color:#854F0B}.tag-r{color:#C0392B}
+.tag-t{color:#0F6E56}.tag-g{color:#5F5E5A}.tag-b{color:#185FA5}
+.tl-title{
+  font-family:var(--font-d);font-size:14px;font-weight:600;
+  margin-bottom:5px;color:var(--text);
+}
+.tl-body{font-size:13px;color:var(--text-s);line-height:1.65}
+.tl-box{
+  background:var(--gold-pale);border-radius:var(--r-md);
+  padding:10px 14px;margin-top:10px;font-size:12px;
+  color:var(--ink-s);line-height:1.55;
+  border:1px solid rgba(184,137,30,.2);
+  border-left:3px solid var(--gold);
+}
+body.kids .tl-box{background:var(--wine-pale);border-left-color:var(--wine)}
+
+/* ─── BARS ─────────────────────────────────── */
+.phase-bar-wrap{margin-bottom:1rem}
+.phase-label{
+  display:flex;justify-content:space-between;
+  font-size:12px;margin-bottom:6px;
+}
+.phase-label span:first-child{color:var(--text-s);font-weight:500}
+.phase-label span:last-child{font-weight:600;color:var(--text);font-family:var(--font-d);font-style:italic}
+.bar-track{
+  height:7px;background:var(--parch-d);border-radius:4px;
+  overflow:hidden;border:1px solid var(--border);
+}
+.bar-fill{height:100%;border-radius:4px;animation:barGrow .9s var(--ease-out) both}
+.bar-p{background:linear-gradient(90deg,#534AB7,#7F77DD)}
+.bar-a{background:linear-gradient(90deg,#B8891E,#E8C84A)}
+.bar-r{background:linear-gradient(90deg,#A32D2D,#E24B4A)}
+.bar-t{background:linear-gradient(90deg,#0F6E56,#1D9E75)}
+
+/* ─── CHAR CARDS ─────────────────────────── */
+.char-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:1.25rem;
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+  animation:fadeUp .45s both;
+  box-shadow:var(--shadow-sm);
+}
+.char-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border-s)}
+.char-avatar{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-size:14px;font-weight:700;
+  margin-bottom:.85rem;border:2px solid;
+}
+.av-p{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.av-a{background:#FAEEDA;color:#633806;border-color:#EF9F27}
+.av-g{background:var(--parch-d);color:var(--ink-s);border-color:var(--parch-dd)}
+.char-name{font-family:var(--font-d);font-size:16px;font-weight:600;margin-bottom:3px}
+.char-role{font-size:11px;color:var(--muted);margin-bottom:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.trait{
+  font-size:12.5px;color:var(--text-s);
+  padding:6px 0 6px 16px;position:relative;
+  border-bottom:1px solid var(--border);line-height:1.45;
+}
+.trait:last-child{border-bottom:none}
+.trait::before{
+  content:'›';position:absolute;left:0;
+  color:var(--gold);font-size:16px;top:4px;font-weight:700;
+}
+body.kids .trait::before{content:'✦';font-size:11px;top:7px}
+
+/* ─── QUOTE ITEMS ─────────────────────────── */
+.quote-item{
+  border-left:3.5px solid var(--parch-dd);
+  padding:12px 16px;margin-bottom:12px;
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  background:var(--bg-card);
+  transition:border-left-color .2s,transform .2s,box-shadow .2s;
+  cursor:default;animation:fadeUp .45s both;
+  box-shadow:var(--shadow-sm);
+}
+.quote-item:hover{transform:translateX(4px);box-shadow:var(--shadow-md)}
+.ql-p{border-left-color:#7F77DD}.ql-a{border-left-color:#EF9F27}
+.ql-r{border-left-color:#E24B4A}.ql-t{border-left-color:#1D9E75}
+.ql-b{border-left-color:#378ADD}.ql-g{border-left-color:#888780}
+.q-text{
+  font-family:var(--font-d);font-size:14px;font-style:italic;
+  line-height:1.75;color:var(--text);margin-bottom:4px;
+}
+.q-text::before{content:'"';font-size:28px;color:var(--gold);line-height:0;vertical-align:-.4em;margin-right:3px}
+.q-text::after{content:'"';font-size:28px;color:var(--gold);line-height:0;vertical-align:-.4em;margin-left:3px}
+.q-ctx{font-size:11px;color:var(--muted);margin-top:5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.q-why{
+  font-size:12.5px;color:var(--text-s);margin-top:10px;
+  line-height:1.6;padding-top:10px;border-top:1px solid var(--border);
+}
+
+/* ─── QA / SIMULADO ─────────────────────── */
+.qa-card{
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  margin-bottom:10px;overflow:hidden;
+  transition:border-color .2s, box-shadow .2s;
+  animation:fadeUp .4s both;box-shadow:var(--shadow-sm);
+}
+.qa-card:hover{border-color:var(--border-s);box-shadow:var(--shadow-md)}
+.qa-head{
+  padding:.9rem 1.25rem;cursor:pointer;
+  display:flex;justify-content:space-between;
+  align-items:flex-start;gap:10px;
+  background:var(--bg-card);
+  transition:background .2s;
+}
+.qa-head:hover{background:var(--parch)}
+.qa-q{font-size:13px;font-weight:600;flex:1;line-height:1.45;color:var(--text);font-family:var(--font-b)}
+body.kids .qa-q{font-size:14.5px}
+.qa-num{
+  font-family:var(--font-d);font-size:12px;font-weight:700;
+  color:var(--wine);background:var(--wine-pale);
+  padding:3px 9px;border-radius:var(--r-full);
+  flex-shrink:0;margin-top:1px;border:1px solid rgba(92,26,36,.15);
+}
+.qa-icon{
+  font-size:20px;color:var(--muted);flex-shrink:0;
+  transition:transform .35s var(--ease-spring);line-height:1;
+  font-weight:300;
+}
+.qa-icon.open{transform:rotate(45deg);color:var(--wine)}
+.qa-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
+.qa-body.open{max-height:800px}
+.qa-inner{
+  padding:.85rem 1.25rem 1.1rem;
+  border-top:1px solid var(--border);
+  font-size:13px;color:var(--text-s);line-height:1.75;
+  background:var(--parch);
+}
+body.kids .qa-inner{font-size:14px;line-height:1.8}
+
+/* ─── THEME CELLS ────────────────────────── */
+.theme-cell{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:1rem 1.1rem;
+  transition:transform .25s, border-color .25s, box-shadow .25s;
+  animation:fadeUp .45s both;box-shadow:var(--shadow-sm);
+}
+.theme-cell:hover{transform:translateY(-3px);border-color:var(--border-s);box-shadow:var(--shadow-md)}
+.theme-cell-icon{
+  width:36px;height:36px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:.65rem;font-size:16px;font-weight:700;
+  font-family:var(--font-d);
+}
+.tc-p{background:#EEEDFE;color:#534AB7}.tc-a{background:#FAEEDA;color:#854F0B}
+.tc-r{background:#FCEBEB;color:#A32D2D}.tc-t{background:#E1F5EE;color:#0F6E56}
+.tc-b{background:#E6F1FB;color:#185FA5}.tc-g{background:#EAF3DE;color:#3B6D11}
+.theme-cell-title{font-family:var(--font-d);font-size:14px;font-weight:600;margin-bottom:4px}
+.theme-cell-body{font-size:12.5px;color:var(--text-s);line-height:1.55}
+
+/* ─── COMPARE TABLE ───────────────────────── */
+.compare-wrap{
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.compare-row{
+  display:grid;grid-template-columns:32% 1fr 1fr;
+  transition:background .15s;
+}
+.compare-row:hover{background:var(--parch)}
+.compare-row+.compare-row{border-top:1px solid var(--border)}
+.compare-row div{padding:10px 14px;font-size:12.5px;line-height:1.5}
+.cr-head div{
+  font-family:var(--font-d);font-size:12px;font-weight:700;
+  letter-spacing:.04em;color:var(--muted);
+  padding:12px 14px;background:var(--parch);
+}
+.cr-key{font-weight:600;color:var(--text)}
+.cr-v1{color:#3C3489}.cr-v2{color:#633806}
+@media(max-width:640px){
+  .compare-row{grid-template-columns:1fr}
+  .cr-head div:not(:first-child){display:none}
+}
+
+/* ─── INFO STRIP ─────────────────────────── */
+.info-strip{
+  background:var(--parch);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:.85rem 1.1rem;
+  margin-bottom:.75rem;font-size:12.5px;color:var(--text-s);
+  line-height:1.65;
+}
+.info-strip strong{color:var(--text);font-weight:600}
+
+/* ─── BADGES ─────────────────────────────── */
+.badge{
+  display:inline-block;font-size:11px;font-weight:700;
+  padding:3px 12px;border-radius:var(--r-full);
+  margin-bottom:10px;animation:popIn .35s both;
+  letter-spacing:.04em;border:1px solid;
+}
+.badge-p{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.badge-a{background:#FAEEDA;color:#633806;border-color:#EF9F27}
+.badge-t{background:#E1F5EE;color:#085041;border-color:#5DCAA5}
+.badge-r{background:#FCEBEB;color:#791F1F;border-color:#E24B4A}
+.badge-g{background:var(--parch-d);color:var(--ink-s);border-color:var(--parch-dd)}
+.badge-b{background:#E6F1FB;color:#0C447C;border-color:#85B7EB}
+
+/* ─── CONTEXT ROWS ────────────────────────── */
+.ctx-row{
+  display:flex;gap:16px;padding:.85rem 0;
+  border-bottom:1px solid var(--border);align-items:flex-start;
+}
+.ctx-row:last-child{border-bottom:none}
+.ctx-key{font-size:12.5px;font-weight:600;color:var(--text);width:150px;flex-shrink:0;padding-top:1px;font-family:var(--font-d)}
+.ctx-val{font-size:12.5px;color:var(--text-s);line-height:1.6;flex:1}
+@media(max-width:480px){.ctx-row{flex-direction:column;gap:4px}.ctx-key{width:auto}}
+
+/* ─── CHAPTER ROWS ────────────────────────── */
+.chap-row{
+  display:flex;gap:12px;padding:.7rem 4px;
+  border-bottom:1px solid var(--border);
+  transition:background .15s;border-radius:var(--r-sm);
+}
+.chap-row:last-child{border-bottom:none}
+.chap-row:hover{background:var(--parch)}
+.chap-tag{
+  font-size:10px;font-weight:700;color:var(--muted-l);
+  width:90px;flex-shrink:0;padding-top:3px;
+  text-transform:uppercase;letter-spacing:.05em;
+}
+.chap-title{font-family:var(--font-d);font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+.chap-desc{font-size:12px;color:var(--text-s);line-height:1.55}
+@media(max-width:480px){.chap-row{flex-direction:column;gap:2px}.chap-tag{width:auto}}
+
+/* ─── ANSWER BOX ─────────────────────────── */
+.answer-box{
+  background:var(--gold-pale);border:1px solid rgba(184,137,30,.25);
+  border-radius:var(--r-md);padding:1rem 1.25rem;margin-top:1rem;
+  border-left:4px solid var(--gold);
+}
+.answer-box-label{
+  font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;
+}
+.answer-box p{
+  font-family:var(--font-d);font-size:13px;
+  font-style:italic;color:var(--text);line-height:1.85;
+}
+
+/* ─── MODEL ANSWER ───────────────────────── */
+.model-answer{
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+  border-left:4px solid var(--wine);
+  border-radius:0 var(--r-lg) var(--r-lg) 0;
+}
+.model-answer-inner{padding:1.25rem 1.5rem}
+.model-answer p{
+  font-family:var(--font-d);font-size:13px;
+  font-style:italic;color:var(--text);line-height:1.9;
+}
+
+/* ─── KIDS CARD ──────────────────────────── */
+.kids-card{
+  display:none;background:linear-gradient(135deg,var(--wine-ultra),var(--gold-pale));
+  border:2px dashed rgba(184,137,30,.35);border-radius:var(--r-xl);
+  padding:1.25rem;margin-bottom:1.25rem;
+  animation:popIn .45s var(--ease-spring) both;
+}
+body.kids .kids-card{display:block}
+.kids-card-title{
+  font-size:17px;font-weight:800;color:var(--wine);
+  margin-bottom:.65rem;display:flex;align-items:center;gap:8px;
+}
+.kids-card-title .ke{font-size:22px}
+.kids-card p{font-size:14px;color:var(--text-s);line-height:1.75;margin-bottom:.5rem}
+.kids-card p:last-child{margin-bottom:0}
+.kids-highlight{
+  background:var(--wine-pale);border-radius:var(--r-md);
+  padding:.6rem .85rem;margin-top:.5rem;
+  font-size:13px;font-weight:700;color:var(--wine);
+  display:flex;align-items:center;gap:8px;
+}
+.kids-steps{list-style:none;padding:0;margin-top:.75rem}
+.kids-steps li{
+  font-size:13.5px;color:var(--text-s);padding:.4rem 0 .4rem 2rem;
+  position:relative;border-bottom:1px dashed var(--border);line-height:1.5;
+}
+.kids-steps li:last-child{border-bottom:none}
+.kids-steps li::before{
+  content:attr(data-n);position:absolute;left:0;
+  font-size:16px;top:.25rem;
+}
+
+/* ─── DIVIDER ────────────────────────────── */
+.sep{height:1px;background:linear-gradient(90deg,var(--parch-dd),transparent);margin:1.75rem 0}
+
+/* ─── SUMMARY STYLES ─────────────────────── */
+.sum-hero{
+  background:linear-gradient(135deg,var(--wine-d) 0%,var(--wine) 60%,var(--wine-l) 100%);
+  border-radius:var(--r-xl);padding:2rem;margin-bottom:1.5rem;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  animation:fadeUp .5s var(--ease-out) both;
+}
+.sum-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 75% 30%,rgba(184,137,30,.25) 0%,transparent 55%);
+  pointer-events:none;
+}
+.sum-hero::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--gold));
+  background-size:200% 100%;animation:shimmer 3s linear infinite;
+}
+.sum-hero-title{
+  font-family:var(--font-d);font-size:clamp(20px,4vw,30px);
+  font-weight:700;color:#F7F0E3;margin-bottom:.35rem;
+}
+.sum-hero-sub{font-size:12.5px;color:rgba(247,240,227,.65);font-family:var(--font-b);line-height:1.6}
+.sum-hero-badge{
+  display:inline-block;background:rgba(184,137,30,.25);
+  border:1px solid rgba(184,137,30,.5);color:var(--gold-l);
+  font-size:11px;font-weight:700;padding:3px 12px;
+  border-radius:var(--r-full);margin-bottom:.85rem;letter-spacing:.05em;
+}
+
+.sum-block{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1rem;
+  box-shadow:var(--shadow-sm);animation:fadeUp .5s var(--ease-out) both;
+}
+.sum-block:hover{box-shadow:var(--shadow-md)}
+.sum-block-title{
+  font-family:var(--font-d);font-size:17px;font-weight:700;
+  color:var(--wine);margin-bottom:1rem;padding-bottom:.65rem;
+  border-bottom:2px solid var(--parch-dd);display:flex;
+  align-items:center;gap:10px;
+}
+.sum-block-title .sbt-icon{
+  width:32px;height:32px;background:var(--wine-pale);
+  border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;border:1px solid rgba(92,26,36,.15);
+}
+body.kids .sum-block-title{font-size:18px}
+
+.sum-p{
+  font-family:var(--font-b);font-size:13.5px;color:var(--text-s);
+  line-height:1.85;margin-bottom:.85rem;
+}
+.sum-p:last-child{margin-bottom:0}
+.sum-p strong{color:var(--text);font-weight:600}
+.sum-p em{color:var(--wine);font-style:italic}
+body.kids .sum-p{font-size:15px;line-height:1.9}
+
+.sum-phase{
+  display:grid;grid-template-columns:auto 1fr;gap:0;
+  margin-bottom:1rem;border-radius:var(--r-md);overflow:hidden;
+  border:1px solid var(--border);
+  animation:slideInLeft .45s var(--ease-out) both;
+}
+.sum-phase:hover{box-shadow:var(--shadow-sm)}
+.sum-phase-num{
+  background:var(--wine);color:#F7F0E3;
+  font-family:var(--font-d);font-size:22px;font-weight:700;
+  padding:.85rem 1.1rem;display:flex;align-items:center;
+  justify-content:center;min-width:56px;
+  writing-mode:initial;
+}
+.sum-phase-body{padding:.85rem 1.1rem;background:var(--bg-card)}
+.sum-phase-label{
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--muted-l);margin-bottom:3px;
+}
+.sum-phase-title{
+  font-family:var(--font-d);font-size:14px;font-weight:700;
+  color:var(--text);margin-bottom:4px;
+}
+.sum-phase-text{font-size:12.5px;color:var(--text-s);line-height:1.6}
+body.kids .sum-phase-text{font-size:13.5px}
+
+.sum-pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+.sum-pill{
+  font-size:12px;font-weight:600;padding:5px 14px;
+  border-radius:var(--r-full);border:1.5px solid;
+  animation:popIn .4s var(--ease-spring) both;
+  transition:transform .2s;cursor:default;
+}
+.sum-pill:hover{transform:translateY(-2px)}
+.sp-wine{background:var(--wine-pale);color:var(--wine);border-color:rgba(92,26,36,.25)}
+.sp-gold{background:var(--gold-pale);color:var(--gold);border-color:rgba(184,137,30,.3)}
+.sp-sage{background:var(--sage-pale);color:var(--sage);border-color:rgba(45,90,61,.2)}
+.sp-blue{background:#E6F1FB;color:#185FA5;border-color:#85B7EB}
+.sp-red{background:#FCEBEB;color:#A32D2D;border-color:#E24B4A}
+.sp-gray{background:var(--parch-d);color:var(--muted);border-color:var(--parch-dd)}
+
+.sum-quote{
+  background:var(--parch);border-left:4px solid var(--gold);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  padding:1rem 1.25rem;margin:.5rem 0 1rem;
+}
+.sum-quote-text{
+  font-family:var(--font-d);font-size:15px;font-style:italic;
+  color:var(--text);line-height:1.7;margin-bottom:.4rem;
+}
+.sum-quote-text::before{content:'"';color:var(--gold);font-size:28px;line-height:0;vertical-align:-.4em;margin-right:3px}
+.sum-quote-text::after{content:'"';color:var(--gold);font-size:28px;line-height:0;vertical-align:-.4em;margin-left:3px}
+.sum-quote-who{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+body.kids .sum-quote-text{font-size:14px}
+
+.sum-two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+@media(max-width:600px){.sum-two-col{grid-template-columns:1fr}}
+
+.sum-mini-card{
+  background:var(--parch);border-radius:var(--r-md);
+  padding:.85rem 1rem;border:1px solid var(--border);
+  transition:transform .2s,box-shadow .2s;
+}
+.sum-mini-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.sum-mini-title{
+  font-family:var(--font-d);font-size:13px;font-weight:700;
+  color:var(--wine);margin-bottom:.4rem;
+}
+.sum-mini-text{font-size:12px;color:var(--text-s);line-height:1.55}
+body.kids .sum-mini-text{font-size:13px}
+
+.sum-table{width:100%;border-collapse:collapse;font-size:12.5px;border-radius:var(--r-md);overflow:hidden;margin-bottom:.5rem}
+.sum-table th{
+  background:var(--parch-d);color:var(--text);font-weight:700;
+  padding:9px 12px;text-align:left;border-bottom:2px solid var(--parch-dd);
+  font-family:var(--font-d);
+}
+.sum-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text-s);line-height:1.5;vertical-align:top}
+.sum-table tr:last-child td{border-bottom:none}
+.sum-table tr:hover td{background:var(--parch)}
+body.kids .sum-table{font-size:13.5px}
+
+.sum-highlight-box{
+  background:linear-gradient(135deg,var(--wine-pale),var(--gold-pale));
+  border:1.5px solid rgba(184,137,30,.3);border-radius:var(--r-lg);
+  padding:1.25rem;margin-bottom:1rem;
+}
+.sum-highlight-box-title{
+  font-family:var(--font-d);font-size:14px;font-weight:700;
+  color:var(--wine);margin-bottom:.65rem;
+  display:flex;align-items:center;gap:8px;
+}
+.sum-highlight-box ul{list-style:none;padding:0}
+.sum-highlight-box ul li{
+  font-size:13px;color:var(--text-s);padding:.35rem 0 .35rem 1.5rem;
+  position:relative;border-bottom:1px dashed rgba(184,137,30,.2);line-height:1.5;
+}
+.sum-highlight-box ul li:last-child{border-bottom:none}
+.sum-highlight-box ul li::before{content:'◆';position:absolute;left:0;color:var(--gold);font-size:9px;top:.55rem}
+body.kids .sum-highlight-box ul li{font-size:14px;padding:.4rem 0 .4rem 1.75rem}
+body.kids .sum-highlight-box ul li::before{content:'⭐';font-size:12px;top:.35rem}
+
+/* Kids summary specific */
+.kids-story-block{
+  display:none;background:var(--bg-card);
+  border:2px solid var(--border);border-radius:var(--r-xl);
+  padding:1.5rem;margin-bottom:1rem;
+  box-shadow:var(--shadow-sm);animation:fadeUp .5s var(--ease-out) both;
+}
+body.kids .kids-story-block{display:block}
+.adult-only{display:block}
+body.kids .adult-only{display:none}
+.kids-only{display:none}
+body.kids .kids-only{display:block}
+
+.story-chapter{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:.9rem 0;border-bottom:1px dashed var(--border);
+}
+.story-chapter:last-child{border-bottom:none}
+.story-emoji{
+  font-size:28px;flex-shrink:0;
+  width:48px;height:48px;background:var(--parch-d);
+  border-radius:50%;display:flex;align-items:center;
+  justify-content:center;border:2px solid var(--border);
+}
+body.kids .story-emoji{background:var(--wine-pale);border-color:rgba(92,26,36,.2)}
+.story-content{}
+.story-title{
+  font-size:14px;font-weight:800;color:var(--text);margin-bottom:3px;
+}
+body.kids .story-title{font-size:15px;color:var(--wine)}
+.story-text{font-size:13px;color:var(--text-s);line-height:1.65}
+body.kids .story-text{font-size:14px;line-height:1.75}
+
+.kids-vocab{
+  background:var(--sage-pale);border:1.5px solid rgba(45,90,61,.2);
+  border-radius:var(--r-lg);padding:1.1rem;margin-bottom:1rem;
+}
+.kids-vocab-title{
+  font-size:15px;font-weight:800;color:var(--sage);
+  margin-bottom:.75rem;display:flex;align-items:center;gap:8px;
+}
+.kids-vocab-item{
+  display:grid;grid-template-columns:140px 1fr;gap:8px;
+  padding:.4rem 0;border-bottom:1px dashed rgba(45,90,61,.15);
+  font-size:13px;line-height:1.5;
+}
+.kids-vocab-item:last-child{border-bottom:none}
+.kids-vocab-word{font-weight:800;color:var(--sage)}
+.kids-vocab-def{color:var(--text-s)}
+@media(max-width:480px){.kids-vocab-item{grid-template-columns:1fr}}
+
+.sum-divider{
+  display:flex;align-items:center;gap:12px;margin:1.5rem 0 1rem;
+}
+.sum-divider-text{
+  font-family:var(--font-d);font-size:12px;font-weight:600;
+  color:var(--muted);letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.sum-divider-line{flex:1;height:1px;background:linear-gradient(90deg,var(--parch-dd),transparent)}
+
+.checklist{list-style:none;padding:0}
+.checklist li{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:13px;color:var(--text-s);padding:.45rem 0;
+  border-bottom:1px solid var(--border);line-height:1.5;
+}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{
+  content:'✓';color:var(--sage);font-weight:700;
+  font-size:14px;flex-shrink:0;margin-top:.05rem;
+}
+body.kids .checklist li{font-size:14px;padding:.5rem 0}
+body.kids .checklist li::before{content:'✅';font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MODE TOGGLE -->
+<div class="mode-toggle">
+  <button class="mode-btn" onclick="toggleKids(this)" id="modeBtn">
+    <span class="toggle-icon">🎓</span>
+    <span class="mode-label-adult">Modo Criança 🧒</span>
+    <span class="mode-label-kids">Modo Estudo 📚</span>
+  </button>
+</div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<div class="hero anim-fadeUp">
+  <div class="hero-pattern"></div>
+  <div class="hero-eyebrow">guia completo para a prova</div>
+  <div class="hero-title"><em>Senhora</em> — José de Alencar</div>
+  <div class="hero-sub">Romantismo urbano · Rio de Janeiro, século XIX · Crítica ao casamento por interesse</div>
+  <div class="hero-tags">
+    <span class="htag htag-p">Romantismo</span>
+    <span class="htag htag-a">Publicado em 1875</span>
+    <span class="htag htag-t">4 partes simbólicas</span>
+    <span class="htag htag-g">Romance urbano</span>
+    <span class="htag htag-p">Protagonista feminina</span>
+    <span class="htag htag-a">Crítica social</span>
+  </div>
+  <div class="hero-stats">
+    <div class="h-stat d1 anim-popIn"><div class="h-stat-n">4</div><div class="h-stat-l">partes da obra</div></div>
+    <div class="h-stat d2 anim-popIn"><div class="h-stat-n">1875</div><div class="h-stat-l">ano de publicação</div></div>
+    <div class="h-stat d3 anim-popIn"><div class="h-stat-n">80</div><div class="h-stat-l">contos do cheque</div></div>
+    <div class="h-stat d4 anim-popIn"><div class="h-stat-n">21:084$</div><div class="h-stat-l">devolvido por Fernando</div></div>
+  </div>
+  <!-- KIDS HERO EXTRA -->
+  <div class="hero-kids-story">
+    <div class="kids-emoji-row">
+      <span>💰</span><span>💔</span><span>⚖️</span><span>❤️</span>
+    </div>
+    <p><strong>O que é essa história?</strong> "Senhora" é um livro que conta a história de uma moça chamada <strong>Aurélia</strong>. Ela foi abandonada pelo namorado porque era pobre. Depois ficou rica e… <em>comprou</em> o rapaz como marido! Isso parece estranho, né? Mas é exatamente o ponto — o livro mostra que as pessoas tratavam o casamento como uma <strong>compra e venda</strong>, igual numa loja. E isso é muito errado! No final, o amor verdadeiro vence o dinheiro. 🎉</p>
+  </div>
+</div>
+
+<!-- ══════════════════ NAVIGATION ══════════════════ -->
+<div class="nav">
+  <button class="nb on" onclick="tab(this,'t0')">📋 Resumo</button>
+  <button class="nb" onclick="tab(this,'t1')">📖 Enredo</button>
+  <button class="nb" onclick="tab(this,'t2')">🎭 Personagens</button>
+  <button class="nb" onclick="tab(this,'t3')">💡 Temas</button>
+  <button class="nb" onclick="tab(this,'t4')">✍️ Citações</button>
+  <button class="nb" onclick="tab(this,'t5')">🏛️ Contexto</button>
+  <button class="nb" onclick="tab(this,'t6')">📝 Simulado</button>
+</div>
+
+<!-- ══════════════════ TAB 0: RESUMO ══════════════════ -->
+<div id="t0" class="panel on">
+
+<!-- ── ADULT MODE SUMMARY ─────────────────────────── -->
+<div class="adult-only">
+
+  <div class="sum-hero d1">
+    <div class="sum-hero-badge">RESUMO COMPLETO</div>
+    <div class="sum-hero-title">Senhora — José de Alencar (1875)</div>
+    <div class="sum-hero-sub">Romance urbano do Romantismo brasileiro · Crítica ao casamento por conveniência · Obra de transição para o Realismo</div>
+  </div>
+
+  <!-- BLOCO 1: SOBRE O AUTOR E A OBRA -->
+  <div class="sum-block d1">
+    <div class="sum-block-title"><span class="sbt-icon">✒️</span>Sobre o autor e a obra</div>
+    <div class="sum-two-col">
+      <div>
+        <div class="sum-mini-card">
+          <div class="sum-mini-title">José de Alencar (1829–1877)</div>
+          <div class="sum-mini-text">Advogado, jornalista, político e escritor cearense radicado no Rio de Janeiro. Considerado o fundador do romance brasileiro moderno. Escreveu nas três grandes fases do Romantismo nacional: indianista (O Guarani, Iracema), regional (O Gaúcho, O Sertanejo) e urbana (Lucíola, Diva, <strong>Senhora</strong>). Morreu apenas dois anos após publicar Senhora, sua obra mais madura.</div>
+        </div>
+      </div>
+      <div>
+        <div class="sum-mini-card">
+          <div class="sum-mini-title">A obra em números</div>
+          <div class="sum-mini-text">Publicado em folhetins em 1875, no Rio de Janeiro imperial. Quatro partes com títulos de vocabulário jurídico-comercial: <strong>Preço, Quitação, Posse</strong> e <strong>Resgate</strong>. Cenário: a sociedade burguesa carioca do Segundo Reinado. Gênero: romance de costumes com crítica social. Narrador onisciente em 3ª pessoa.</div>
+        </div>
+      </div>
+    </div>
+    <div class="sum-pill-row">
+      <span class="sum-pill sp-wine">Romantismo Urbano</span>
+      <span class="sum-pill sp-gold">Publicado em 1875</span>
+      <span class="sum-pill sp-sage">Crítica Social</span>
+      <span class="sum-pill sp-blue">Protagonista Feminina</span>
+      <span class="sum-pill sp-red">Obra de Transição</span>
+      <span class="sum-pill sp-gray">Rio de Janeiro Imperial</span>
+    </div>
+  </div>
+
+  <!-- BLOCO 2: RESUMO NARRATIVO COMPLETO -->
+  <div class="sum-block d2">
+    <div class="sum-block-title"><span class="sbt-icon">📖</span>Resumo narrativo completo</div>
+
+    <div class="sum-divider"><div class="sum-divider-text">Parte I — Preço</div><div class="sum-divider-line"></div></div>
+    <p class="sum-p">O romance abre com a apresentação de <strong>Aurélia Camargo</strong> nos salões da alta sociedade carioca: jovem, bela, orphã e detentora de uma fortuna herdada do avô materno, Lourenço Camargo. Sua entrada no mundo elegante é marcada por um sarcasmo desconcertante — ela cota publicamente os pretendentes em contos de réis, tratando-os como mercadoria, numa inversão calculada dos papéis sociais da época. O narrador onisciente revela, gradualmente, que por trás dessa frieza fria existe uma dor profunda: Aurélia amou genuinamente <strong>Fernando Seixas</strong>, jornalista e funcionário público de aparência elegante, mas de caráter fraco. Fernando a abandonara quando ela era pobre, rompendo o relacionamento para se noivrar com <strong>Adelaide Amaral</strong>, herdeira de trinta contos de réis de dote. A mãe de Aurélia, D. Emília, morreu na miséria sem nunca saber que a filha herdaria uma fortuna.</p>
+    <p class="sum-p">Enriquecida, Aurélia toma uma decisão que choca até o narrador: convoca seu tutor e tio, o pragmático <strong>Sr. Lemos</strong> — para quem a vida não passa de uma "quitanda" —, e contrata-o para desfazer o noivado de Fernando com Adelaide e negociar o casamento dele com uma noiva anônima e rica. O preço oferecido supera qualquer dote da praça: até duzentos contos. Fernando aceita sem conhecer a identidade da noiva. O casamento realiza-se discretamente. Na noite de núpcias, Aurélia revela quem é e atira aos pés do marido um cheque de oitenta contos — o restante do pagamento. Declara que o comprou como ele a havia vendido: como uma mercadoria. Viverão como casal diante da sociedade; dentro de casa, quartos separados, silêncio e distância. <em>Fernando não reage. Aceita em silêncio.</em></p>
+
+    <div class="sum-quote">
+      <div class="sum-quote-text">Desejo como é natural obter o que pretendo, o mais barato possível; mas o essencial é obter; e portanto até metade do que possuo, não faço questão de preço. É a minha felicidade que vou comprar.</div>
+      <div class="sum-quote-who">Aurélia a Lemos · o plano revelado</div>
+    </div>
+
+    <div class="sum-divider"><div class="sum-divider-text">Parte II — Quitação</div><div class="sum-divider-line"></div></div>
+    <p class="sum-p">O passado de Aurélia é desvendado em retrospecto. A infância marcada pela pobreza e pela vergonha social, a paixão adolescente por Fernando e o abandono cruel que coincidiu com a doença terminal da mãe. O avô paterno, que jamais reconhecera a filha, surge às vésperas da morte e inclui Aurélia no testamento como herdeira universal. A fortuna transforma a menina pobre na senhora mais cobiçada do Rio de Janeiro. O narrador desvela o mecanismo interior de Aurélia: ela não odeia Fernando — ainda o ama. Mas o orgulho e a dor converteram o amor em instrumento de julgamento. Dentro do casamento, a "quitação" emocional começa: Aurélia cobra a dívida moral com sarcasmo cirúrgico, chamando Fernando de "escravo branco" e tratando-o como peça de decoração viva. Ele suporta. Não usa nenhum dos itens de luxo comprados com o dinheiro dela — guarda tudo intocado nas gavetas.</p>
+
+    <div class="sum-divider"><div class="sum-divider-text">Parte III — Posse</div><div class="sum-divider-line"></div></div>
+    <p class="sum-p">Para o Rio de Janeiro, Aurélia e Fernando são o casal perfeito: ela, a senhora mais elegante; ele, o marido impecável. Por dentro, a guerra fria é absoluta. A cena culminante desta parte é o <strong>baile e o desmaio</strong>: para manter as aparências, Aurélia exige que Fernando dance com ela. O contato físico — proibido no cotidiano dos quartos separados — e a paixão reprimida por meses explodem. Aurélia desmaia nos braços dele. <em>O corpo diz o que o orgulho proíbe.</em> O desmaio representa a ruptura temporária da armadura de Aurélia e é o ponto de inflexão emocional da narrativa: a partir daí, o muro começa a rachar.</p>
+
+    <div class="sum-divider"><div class="sum-divider-text">Parte IV — Resgate</div><div class="sum-divider-line"></div></div>
+    <p class="sum-p">Fernando resolve o único problema que ainda o separa de qualquer dignidade: a dívida financeira e moral com Aurélia. Abandona a futilidade, vende pertences pessoais, trabalha com afinco e aproveita a venda de uma concessão de minas de cobre que lhe rende mais de quinze contos. Reúne, com esforço meticuloso, o cheque de oitenta contos que jamais descontou <em>mais</em> vinte e um mil oitenta e quatro mil-réis e setecentos e dez réis — o valor exato dos vinte contos adiantados acrescido dos juros do período. No toucador de Aurélia, entrega tudo e pronuncia a frase mais importante de seu arco: <em>"Reassumi a minha liberdade, e a posse de mim mesmo."</em> Pede o divórcio.</p>
+    <p class="sum-p">O paradoxo final é precisamente o oposto do esperado: ao querer partir, Fernando conquista Aurélia de volta. Ela percebe que o homem fútil que comprara está morto — e que quem está diante dela é alguém de integridade real. Ajoelha-se. Confessa que o amou desde sempre. Mostra o testamento redigido na própria noite de núpcias, que lhe deixava toda a fortuna. O romance encerra com a consumação do casamento genuíno: <em>"As cortinas cerraram-se, e as auras da noite, acariciando o seio das flores, cantavam o hino misterioso do santo amor conjugal."</em></p>
+  </div>
+
+  <!-- BLOCO 3: PERSONAGENS EM RESUMO -->
+  <div class="sum-block d3">
+    <div class="sum-block-title"><span class="sbt-icon">🎭</span>Personagens — papéis e funções</div>
+    <table class="sum-table">
+      <tr><th>Personagem</th><th>Função narrativa</th><th>O que representa</th></tr>
+      <tr><td><strong>Aurélia Camargo</strong></td><td>Protagonista. Move toda a ação. Compradora, juíza e, ao final, redimida.</td><td>A mulher autônoma que subverte o papel social feminino; o amor que se disfarça de vingança.</td></tr>
+      <tr><td><strong>Fernando Seixas</strong></td><td>Deuteragonista. Arco de queda e redenção moral.</td><td>O homem produto do sistema; a possibilidade de transformação pelo trabalho e pela dignidade.</td></tr>
+      <tr><td><strong>Sr. Lemos</strong></td><td>Intermediário do negócio; coadjuvante cômico-grotesco.</td><td>O capitalismo burguês sem disfarce; o sistema que torna normal o que é absurdo.</td></tr>
+      <tr><td><strong>D. Firmina Mascarenhas</strong></td><td>Confidente de Aurélia; testemunha passiva.</td><td>A mulher resignada ao papel tradicional; contraste com a autonomia radical de Aurélia.</td></tr>
+      <tr><td><strong>Adelaide Amaral</strong></td><td>Personagem-símbolo; aparece pouco.</td><td>A escolha de Fernando pelo interesse material; o dote como critério de casamento.</td></tr>
+      <tr><td><strong>Família de Fernando</strong></td><td>Humanizadores da fraqueza de Fernando.</td><td>Mostram que ele não é vilão de ganância pura, mas produto de obrigações reais.</td></tr>
+    </table>
+  </div>
+
+  <!-- BLOCO 4: TEMAS EM RESUMO -->
+  <div class="sum-block d4">
+    <div class="sum-block-title"><span class="sbt-icon">💡</span>Temas e análise crítica</div>
+    <div class="sum-two-col">
+      <div class="sum-highlight-box">
+        <div class="sum-highlight-box-title">🏷️ Temas centrais</div>
+        <ul>
+          <li>Mercantilização do casamento — o amor como contrato comercial</li>
+          <li>Inversão dos papéis de gênero — Aurélia como compradora num mundo de compradores masculinos</li>
+          <li>Orgulho como obstáculo ao amor — o conflito interior de ambos os protagonistas</li>
+          <li>Redenção pelo trabalho honesto — Fernando e a ética burguesa do mérito</li>
+          <li>Dinheiro versus amor — a incompatibilidade entre o capital e os sentimentos genuínos</li>
+          <li>Aparência social versus verdade interior — a hipocrisia do casal "perfeito"</li>
+        </ul>
+      </div>
+      <div class="sum-highlight-box">
+        <div class="sum-highlight-box-title">📚 Para a prova: argumentos-chave</div>
+        <ul>
+          <li>Os títulos das 4 partes são deliberadamente termos jurídicos — crítica estrutural ao casamento-mercado</li>
+          <li>Aurélia não inventa um absurdo: ela espelha o que já existe (homens comprando mulheres com dotes)</li>
+          <li>Lemos representa o sistema; a normalidade do absurdo é mais perturbadora que a exceção</li>
+          <li>O narrador onisciente cria ironia: o leitor sabe o que os personagens escondem um do outro</li>
+          <li>O cheque nunca descontado = Fernando nunca aceitou de fato a lógica mercantil</li>
+          <li>Obra de transição: amor vence (Romântico) + crítica psicológica e social (proto-Realista)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 5: ESTILO E RECURSOS -->
+  <div class="sum-block d5">
+    <div class="sum-block-title"><span class="sbt-icon">🖊️</span>Estilo narrativo e recursos literários</div>
+    <div class="g2" style="margin-bottom:.5rem">
+      <div class="sum-mini-card d1"><div class="sum-mini-title">Narrador onisciente em 3ª pessoa</div><div class="sum-mini-text">Acessa os pensamentos mais íntimos de todos os personagens. Isso cria a ironia central: o leitor sabe que Aurélia ama Fernando e que Fernando sofre, enquanto eles se ocultam com perfeição social. A onisciência transforma o leitor em cúmplice do absurdo.</div></div>
+      <div class="sum-mini-card d2"><div class="sum-mini-title">Vocabulário comercial como recurso literário</div><div class="sum-mini-text">Termos de contabilidade (preço, quitanda, escravo branco, dote, cheque) inseridos dentro de um romance de amor criam estranhamento deliberado. O leitor sente o absurdo de tratar sentimentos com linguagem de mercado — esse é exatamente o efeito que Alencar busca.</div></div>
+      <div class="sum-mini-card d3"><div class="sum-mini-title">Flashbacks estratégicos</div><div class="sum-mini-text">O passado de Aurélia é revelado gradualmente, não de início. Isso faz o leitor perceber a frieza dela como consequência de uma dor real, transformando a aparente "vilã" em vítima — virada narrativa sofisticada que reposiciona todo o julgamento moral da narrativa.</div></div>
+      <div class="sum-mini-card d4"><div class="sum-mini-title">Simbolismo preciso nos objetos</div><div class="sum-mini-text">O cheque nunca descontado, as gavetas com itens intocados, o testamento da noite de núpcias, a valsa e o desmaio — cada objeto e gesto carrega peso simbólico calculado. Nada é decorativo: tudo funciona como argumento dramático e moral.</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 6: ROMANTISMO x REALISMO -->
+  <div class="sum-block d6">
+    <div class="sum-block-title"><span class="sbt-icon">⚖️</span>Posição literária — Romantismo ou Realismo?</div>
+    <p class="sum-p"><strong>Senhora é Romantismo com elementos proto-realistas</strong> — obra de transição publicada no exato momento em que o Romantismo agonizava e o Realismo ainda não havia chegado formalmente ao Brasil (chegaria em 1881 com <em>Memórias Póstumas de Brás Cubas</em>, de Machado de Assis).</p>
+    <div class="sum-two-col">
+      <div class="sum-mini-card">
+        <div class="sum-mini-title" style="color:#534AB7">Elementos Românticos</div>
+        <ul class="checklist">
+          <li>O amor triunfa sobre o capitalismo — resolução romântica</li>
+          <li>Aurélia é fisicamente idealizada e moralmente nobre</li>
+          <li>Narrador moralizante com julgamentos explícitos</li>
+          <li>Final feliz e edificante — o bem é recompensado</li>
+          <li>Sentimentalismo exacerbado nas cenas de emoção intensa</li>
+        </ul>
+      </div>
+      <div class="sum-mini-card">
+        <div class="sum-mini-title" style="color:#854F0B">Elementos Proto-Realistas</div>
+        <ul class="checklist">
+          <li>Personagens psicologicamente complexos com falhas reais</li>
+          <li>Crítica social explícita e detalhada ao sistema burguês</li>
+          <li>O capitalismo analisado como força corruptora de caráter</li>
+          <li>Ambientação urbana contemporânea e socialmente precisa</li>
+          <li>Títulos com vocabulário jurídico criam distanciamento irônico</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 7: RESPOSTA MODELO -->
+  <div class="sum-block d7">
+    <div class="sum-block-title"><span class="sbt-icon">📝</span>Resposta modelo para discursiva de prova</div>
+    <div class="answer-box">
+      <div class="answer-box-label">estrutura recomendada · adapte com suas palavras</div>
+      <p>"Senhora, de José de Alencar (1875), narra a história de Aurélia Camargo, que, ao herdar uma grande fortuna, decide comprar como marido Fernando Seixas — o homem que a abandonara quando era pobre para se casar com uma moça de dote. O romance critica o casamento por conveniência na sociedade burguesa carioca do século XIX, e essa crítica está inscrita até mesmo nos títulos das quatro partes da obra — Preço, Quitação, Posse e Resgate — todos termos do vocabulário jurídico-comercial. Aurélia representa uma ruptura com o papel feminino passivo do Romantismo: ela decide, negocia e controla, assumindo o papel social reservado exclusivamente aos homens. Fernando percorre um arco de redenção moral — da futilidade ao trabalho honesto e à devolução do dinheiro com juros exatos. No desfecho romântico, o amor supera a lógica mercantil: Aurélia se ajoelha, Fernando é livre, e a obra encerra com a consumação do casamento verdadeiro — a linguagem poética do final contrasta deliberadamente com a linguagem comercial dos títulos, sinalizando que o amor finalmente expulsou o mercado da relação."</p>
+    </div>
+  </div>
+
+</div><!-- /adult-only -->
+
+<!-- ── KIDS MODE SUMMARY ─────────────────────────── -->
+<div class="kids-only">
+
+  <div class="sum-hero d1">
+    <div class="sum-hero-badge">RESUMÃO COMPLETO 🌟</div>
+    <div class="sum-hero-title">Senhora — A história toda!</div>
+    <div class="sum-hero-sub">Tudo que você precisa saber, explicado de um jeito fácil 🎉</div>
+  </div>
+
+  <!-- QUEM ESCREVEU -->
+  <div class="kids-story-block d1">
+    <div class="sum-block-title"><span class="sbt-icon">✒️</span>Quem escreveu esse livro?</div>
+    <div class="story-chapter">
+      <div class="story-emoji">👨‍💼</div>
+      <div class="story-content">
+        <div class="story-title">José de Alencar — o autor</div>
+        <div class="story-text">José de Alencar era um homem muito inteligente que viveu no Brasil há mais de 150 anos! Ele era advogado (como um juiz), jornalista (como um repórter) e escritor. Ele escreveu vários livros famosos que você já deve ter ouvido falar: <strong>O Guarani</strong> (sobre índios) e <strong>Iracema</strong> (sobre uma índia apaixonada). Mas o livro mais maduro e inteligente que ele escreveu foi <em>Senhora</em>, em 1875.</div>
+      </div>
+    </div>
+    <div class="story-chapter">
+      <div class="story-emoji">📅</div>
+      <div class="story-content">
+        <div class="story-title">Quando e onde acontece a história?</div>
+        <div class="story-text">A história acontece no <strong>Rio de Janeiro</strong>, que era a capital do Brasil na época. Era um Brasil muito diferente do de hoje: tinha um imperador chamado D. Pedro II, as mulheres não tinham quase nenhum direito, e os casamentos eram tratados como negócios. O livro foi publicado em 1875 — há mais de <strong>150 anos</strong>!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A HISTÓRIA DO COMEÇO AO FIM -->
+  <div class="kids-story-block d2">
+    <div class="sum-block-title"><span class="sbt-icon">📖</span>A história completa — do começo ao fim!</div>
+
+    <div class="story-chapter">
+      <div class="story-emoji">💔</div>
+      <div class="story-content">
+        <div class="story-title">Parte 1: A traição</div>
+        <div class="story-text">A <strong>Aurélia</strong> era uma menina pobre que amava o <strong>Fernando</strong>. Ele era bonito, elegante e ela achava que ele a amava de verdade. Mas Fernando era fraco de caráter: quando apareceu uma moça rica chamada <strong>Adelaide</strong>, com um "dote" (dinheiro para casar), ele foi embora e deixou Aurélia para trás. Aurélia ficou com o coração partido. A mãe dela ficou doente e morreu na pobreza.</div>
+      </div>
+    </div>
+
+    <div class="story-chapter">
+      <div class="story-emoji">💰</div>
+      <div class="story-content">
+        <div class="story-title">Parte 2: A herança</div>
+        <div class="story-text">De repente, o avô de Aurélia — que ela quase não conhecia — morreu e deixou uma fortuna ENORME para ela! Aurélia, que era pobre, virou a mulher mais rica do Rio de Janeiro. Todos queriam se casar com ela. Mas ela não esqueceu a mágoa…</div>
+      </div>
+    </div>
+
+    <div class="story-chapter">
+      <div class="story-emoji">🧠</div>
+      <div class="story-content">
+        <div class="story-title">Parte 3: O plano de vingança</div>
+        <div class="story-text">Aurélia teve uma ideia: se Fernando me abandonou por dinheiro, vou <em>comprá-lo</em> com dinheiro! Ela chamou o tio dela, o <strong>Sr. Lemos</strong>, e disse: "Vá até Fernando, desfaça o noivado dele com Adelaide, e diga que tem uma noiva rica misteriosa querendo se casar com ele. Não conte quem sou." Lemos achou perfeito — para ele tudo na vida era dinheiro mesmo!</div>
+      </div>
+    </div>
+
+    <div class="story-chapter">
+      <div class="story-emoji">💒</div>
+      <div class="story-content">
+        <div class="story-title">Parte 4: O casamento-choque</div>
+        <div class="story-text">Fernando aceitou sem saber quem era a noiva. Na festa de casamento, quando tirou o véu… era a <strong>Aurélia</strong>! Antes que ele pudesse dizer qualquer coisa, ela jogou um cheque ENORME aos pés dele e disse: "Você me vendeu por dinheiro? Então te comprei com dinheiro! Vamos morar juntos só pra enganar a sociedade, mas em quartos separados. Você é minha propriedade." Fernando ficou em choque — e não disse uma palavra. Ficou quieto.</div>
+      </div>
+    </div>
+
+    <div class="story-chapter">
+      <div class="story-emoji">⚔️</div>
+      <div class="story-content">
+        <div class="story-title">Parte 5: A guerra fria em casa</div>
+        <div class="story-text">Para as pessoas de fora, eles pareciam o casal mais feliz do Rio. Mas dentro de casa? Era um gelo total. Aurélia chamava Fernando de "escravo branco" e tratava ele com frieza. Fernando não reclamava — aguentava em silêncio. Ele nem usava as roupas e presentes que ela tinha comprado. Guardava tudo nas gavetas sem abrir.</div>
+      </div>
+    </div>
+
+    <div class="story-chapter">
+      <div class="story-emoji">💃</div>
+      <div class="story-content">
+        <div class="story-title">Parte 6: A valsa e o desmaio</div>
+        <div class="story-text">Num baile, Aurélia precisou dançar com Fernando para não levantar suspeitas. Quando ele a segurou para dançar… foi demais. Os sentimentos que ela guardava há meses explodiram. Aurélia <strong>desmaiou</strong> nos braços dele! O corpo contou o que ela tentava esconder: ela ainda o amava. Isso foi o sinal de que o muro estava começando a cair.</div>
+      </div>
+    </div>
+
+    <div class="story-chapter">
+      <div class="story-emoji">💪</div>
+      <div class="story-content">
+        <div class="story-title">Parte 7: Fernando muda de verdade</div>
+        <div class="story-text">Fernando decidiu que precisava se redimir (corrigir o erro que cometeu). Ele parou de depender do dinheiro dela, começou a trabalhar muito, vendeu coisas que eram suas e juntou dinheiro centavo por centavo. Depois de muito tempo, juntou o valor EXATO que tinha recebido dela — mais os juros! Tudo. Não faltou um centavo.</div>
+      </div>
+    </div>
+
+    <div class="story-chapter">
+      <div class="story-emoji">🕊️</div>
+      <div class="story-content">
+        <div class="story-title">Parte 8: O final — amor vence!</div>
+        <div class="story-text">Fernando foi ao quarto de Aurélia, colocou tudo o que devia na mesa e disse: <em>"Reassumi a minha liberdade, e a posse de mim mesmo."</em> Pediu o divórcio. Aurélia olhou para aquele homem — e viu que ele tinha mudado de verdade. Ela se ajoelhou, chorou e disse que o amava desde sempre. Mostrou um testamento que tinha escrito na própria noite de núpcias, deixando tudo para ele. No final, eles tiveram a <strong>primeira noite de casamento de verdade</strong> — com amor, não com dinheiro. 💕</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAGENS EXPLICADOS -->
+  <div class="kids-story-block d3">
+    <div class="sum-block-title"><span class="sbt-icon">🎭</span>Os personagens de forma simples</div>
+    <table class="sum-table">
+      <tr><th>Personagem</th><th>Quem é?</th><th>O papel na história</th></tr>
+      <tr><td>👩 <strong>Aurélia</strong></td><td>A mocinha rica com plano de vingança</td><td>É a "vilã" que na verdade é vítima. Usa dinheiro para mostrar o erro do Fernando.</td></tr>
+      <tr><td>👨 <strong>Fernando</strong></td><td>O rapaz que errou e se redimiu</td><td>Começa como o "vilão" e termina como herói por mudar de verdade.</td></tr>
+      <tr><td>👴 <strong>Sr. Lemos</strong></td><td>O tio que acha que tudo tem preço</td><td>Representa as pessoas que acham que dinheiro resolve tudo.</td></tr>
+      <tr><td>👩‍🦳 <strong>D. Firmina</strong></td><td>A amiga fiel de Aurélia</td><td>Fica do lado de Aurélia e vê tudo acontecer.</td></tr>
+      <tr><td>💁 <strong>Adelaide</strong></td><td>A moça rica que Fernando escolheu</td><td>Representa a escolha errada do Fernando — o dinheiro no lugar do amor.</td></tr>
+    </table>
+  </div>
+
+  <!-- LIÇÕES DO LIVRO -->
+  <div class="kids-story-block d4">
+    <div class="sum-block-title"><span class="sbt-icon">💡</span>O que o livro quer nos ensinar?</div>
+    <div class="sum-highlight-box">
+      <div class="sum-highlight-box-title">🌟 As grandes lições de "Senhora"</div>
+      <ul>
+        <li><strong>Dinheiro não compra amor de verdade</strong> — Aurélia comprou o Fernando mas não conseguiu comprar o amor genuíno dele</li>
+        <li><strong>Erros podem ser corrigidos</strong> — Fernando errou feio, mas quando trabalhou e devolveu tudo, provou que mudou</li>
+        <li><strong>Orgulho pode destruir a felicidade</strong> — Aurélia sofreu anos por causa do próprio orgulho</li>
+        <li><strong>Mulheres merecem respeito e autonomia</strong> — Aurélia foi revolucionária por agir sozinha numa época em que mulheres não tinham direitos</li>
+        <li><strong>Trabalho honesto tem valor</strong> — Fernando só se redemiu quando ganhou seu próprio dinheiro honestamente</li>
+        <li><strong>A sociedade pode estar errada</strong> — a época tratava casamento como negócio. O livro diz que isso é errado</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- VOCABULÁRIO DIFÍCIL -->
+  <div class="kids-vocab d5">
+    <div class="kids-vocab-title">📖 Palavras difíceis explicadas</div>
+    <div class="kids-vocab-item"><div class="kids-vocab-word">Dote</div><div class="kids-vocab-def">Dinheiro ou bens que a família da noiva dava ao noivo na época. Era como se a mulher "pagasse" para ter marido. Muito errado, né?</div></div>
+    <div class="kids-vocab-item"><div class="kids-vocab-word">Quitanda</div><div class="kids-vocab-def">Palavra antiga para mercado ou feira. O Sr. Lemos compara a vida com uma quitanda — como se tudo pudesse ser comprado e vendido.</div></div>
+    <div class="kids-vocab-item"><div class="kids-vocab-word">Redenção</div><div class="kids-vocab-def">Quando alguém que errou muito se redime — ou seja, corrige seus erros e volta a ser uma pessoa boa.</div></div>
+    <div class="kids-vocab-item"><div class="kids-vocab-word">Tutela / Tutor</div><div class="kids-vocab-def">Na época, toda mulher precisava de um "tutor" (geralmente um parente homem) para fazer qualquer coisa legal. O Sr. Lemos era o tutor de Aurélia.</div></div>
+    <div class="kids-vocab-item"><div class="kids-vocab-word">Romantismo</div><div class="kids-vocab-def">Um tipo de literatura onde o amor é o tema principal e geralmente tem final feliz. É o estilo literário do livro Senhora.</div></div>
+    <div class="kids-vocab-item"><div class="kids-vocab-word">Narrador onisciente</div><div class="kids-vocab-def">Um narrador que sabe TUDO — o que cada personagem está pensando e sentindo. É como se Deus estivesse contando a história!</div></div>
+    <div class="kids-vocab-item"><div class="kids-vocab-word">Sarcasmo</div><div class="kids-vocab-def">Quando alguém fala uma coisa mas quer dizer outra — geralmente com ironia ou crueldade. Aurélia era muito boa nisso!</div></div>
+    <div class="kids-vocab-item"><div class="kids-vocab-word">Resgate</div><div class="kids-vocab-def">Quando você liberta alguém de uma situação ruim. No livro, Fernando se "resgata" devolvendo o dinheiro. E Aurélia "resgata" o amor abandonando o orgulho.</div></div>
+  </div>
+
+  <!-- RESUMINHO FINAL -->
+  <div class="kids-story-block d6">
+    <div class="sum-block-title"><span class="sbt-icon">⚡</span>Resuminho ultra-rápido para decorar!</div>
+    <div class="sum-highlight-box">
+      <div class="sum-highlight-box-title">🎯 Tudo em 6 frases</div>
+      <ul>
+        <li>Aurélia amava Fernando mas ele a largou porque era pobre</li>
+        <li>Ela ficou rica e o comprou como marido para se vingar</li>
+        <li>Viveram como estranhos dentro de casa (quartos separados!)</li>
+        <li>Fernando se arrependeu, trabalhou e devolveu tudo com juros</li>
+        <li>Aurélia viu que ele mudou e finalmente confessou o amor</li>
+        <li>O livro critica o casamento por dinheiro — o amor verdadeiro sempre vence!</li>
+      </ul>
+    </div>
+    <div class="kids-highlight" style="margin-top:.85rem">🏆 Missão cumprida! Se você leu até aqui, já sabe tudo que precisa sobre "Senhora"!</div>
+  </div>
+
+</div><!-- /kids-only -->
+
+</div><!-- /t0 -->
+
+<!-- ══════════════════ TAB 1: ENREDO ══════════════════ -->
+<div id="t1" class="panel">
+
+  <!-- KIDS CARD: RESUMO SIMPLES -->
+  <div class="kids-card d1">
+    <div class="kids-card-title"><span class="ke">📚</span> A história em palavras simples</div>
+    <p>Imagine que você está vendo uma novela. A <strong>Aurélia</strong> amava o <strong>Fernando</strong>. Mas ele foi embora porque ela era pobre e quis se casar com outra moça rica. Aurélia ficou com o coração partido. 💔</p>
+    <p>Depois, o avô dela morreu e deixou uma <strong>fortuna enorme</strong> pra ela. Aí ela decidiu se vingar: usou o dinheiro para <em>comprar</em> Fernando como marido — sem ele saber que era ela!</p>
+    <p>Na festa de casamento, ela revelou tudo e jogou um cheque nos pés dele: <em>"Te comprei igual você me vendeu por dinheiro!"</em> 😤</p>
+    <p>No final, Fernando percebe que agiu muito errado, trabalha muito, devolve tudo o que recebeu — e aí Aurélia percebe que ele mudou de verdade. Eles se reconciliam e o amor verdadeiro finalmente acontece! 💕</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">As 4 partes da obra</div><div class="sec-line"></div></div>
+    <div class="g4">
+      <div class="part-card pc1 d1">
+        <div class="part-emoji">💸</div>
+        <div class="pt">Parte I</div>
+        <div class="pn">Preço</div>
+        <div class="ps">Aurélia compra Fernando. O casamento como contrato financeiro negociado por Lemos.</div>
+      </div>
+      <div class="part-card pc2 d2">
+        <div class="part-emoji">⚖️</div>
+        <div class="pt">Parte II</div>
+        <div class="pn">Quitação</div>
+        <div class="ps">Acerto moral. A "fatura" emocional começa a ser cobrada dentro do casamento.</div>
+      </div>
+      <div class="part-card pc3 d3">
+        <div class="part-emoji">🔒</div>
+        <div class="pt">Parte III</div>
+        <div class="pn">Posse</div>
+        <div class="ps">Guerra fria doméstica. Quartos separados. Sarcasmo e tensão reprimida no cotidiano.</div>
+      </div>
+      <div class="part-card pc4 d4">
+        <div class="part-emoji">🕊️</div>
+        <div class="pt">Parte IV</div>
+        <div class="pn">Resgate</div>
+        <div class="ps">Fernando devolve tudo. Redenção moral e reconciliação — o amor vence o dinheiro.</div>
+      </div>
+    </div>
+    <div class="info-strip" style="margin-top:12px">
+      <strong>Por que isso importa:</strong> Os títulos são todos termos jurídico-comerciais — escolha deliberada de Alencar para criticar o casamento-negócio da sociedade burguesa. Cada palavra diz que o amor foi substituído por um contrato.
+    </div>
+  </div>
+
+  <!-- KIDS: partes em linguagem simples -->
+  <div class="kids-card d2">
+    <div class="kids-card-title"><span class="ke">🤔</span> Por que os nomes das partes são de loja?</div>
+    <p>Alencar usou palavras de comércio — <em>Preço, Quitação, Posse, Resgate</em> — de propósito! É como se ele estivesse dizendo: <strong>"Olha, as pessoas estão tratando o casamento como se fosse um negócio de compra e venda!"</strong></p>
+    <div class="kids-highlight">💡 Truque para lembrar: Cada parte é como uma etapa de uma compra: você vê o preço → paga (quitação) → leva pra casa (posse) → mas precisa ser resgatada de verdade pelo amor!</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Enredo capítulo a capítulo</div><div class="sec-line"></div></div>
+    <div class="card">
+      <div class="chap-row d1"><div class="chap-tag">Cap. I</div><div><div class="chap-title">A rainha dos salões</div><div class="chap-desc">Aurélia surge na sociedade carioca: bela, rica (herdou fortuna do avô Lourenço Camargo), órfã e sarcástica. Trata pretendentes como mercadoria com valor monetário. O tema central é anunciado logo na primeira cena.</div></div></div>
+      <div class="chap-row d2"><div class="chap-tag">Cap. II</div><div><div class="chap-title">Melancolia em Laranjeiras</div><div class="chap-desc">Aurélia pensativa em casa com D. Firmina. Canta "Norma" com fúria — mostra paixão reprimida sob a armadura fria. A mulher por baixo da máscara começa a aparecer.</div></div></div>
+      <div class="chap-row d3"><div class="chap-tag">Cap. III</div><div><div class="chap-title">A decisão tomada</div><div class="chap-desc">Aurélia manda carta misteriosa a Lemos. Está calma porque "resolveu o problema de sua existência". Diz ironicamente que vai "ser freira no mundo" — ela está prestes a comprar um marido.</div></div></div>
+      <div class="chap-row d4"><div class="chap-tag">Cap. IV</div><div><div class="chap-title">O plano revelado</div><div class="chap-desc">Conversa decisiva com Lemos: Aurélia quer comprar Fernando Seixas. Oferece dote de até 200 contos. Exige que o noivado com Adelaide Amaral seja desfeito. Mostra poder absoluto e frieza calculista.</div></div></div>
+      <div class="chap-row d5"><div class="chap-tag">Cap. V–VI</div><div><div class="chap-title">A casa pobre de Seixas</div><div class="chap-desc">Fernando acorda mimado pelas irmãs. Lembra de Aurélia e admite que a abandonou por dinheiro. É órfão, elegante mas fraco de caráter. Ama o luxo da corte mais do que ama qualquer pessoa.</div></div></div>
+      <div class="chap-row d6"><div class="chap-tag">Casamento</div><div><div class="chap-title">O negócio fechado e a revelação</div><div class="chap-desc">Lemos negocia. Fernando aceita sem saber a identidade da noiva. Na noite de núpcias, Aurélia joga o cheque de 80 contos a seus pés e revela que o comprou. O choque é total. Fernando aceita em silêncio.</div></div></div>
+      <div class="chap-row d7"><div class="chap-tag">Flashback</div><div><div class="chap-title">A história de Aurélia jovem e pobre</div><div class="chap-desc">Os pais se casaram secretamente. Após a morte do pai, Aurélia e a mãe vivem na miséria. Ela se apaixona por Seixas — ele a abandona pelo dote de Adelaide (30 contos). Aurélia assiste à mãe morrer sem amparo. O avô aparece e a inclui no testamento.</div></div></div>
+      <div class="chap-row"><div class="chap-tag">Parte III</div><div><div class="chap-title">A guerra fria do casamento</div><div class="chap-desc">Para a sociedade: casal perfeito e invejável. Dentro de casa: quartos separados, silêncio gelado. Aurélia usa sarcasmo cirúrgico e chama Fernando de "escravo branco". Ele aceita o castigo, guarda todos os itens de luxo intocados — não usa nada pago com o dinheiro dela.</div></div></div>
+      <div class="chap-row"><div class="chap-tag">Clímax</div><div><div class="chap-title">A valsa e o desmaio</div><div class="chap-desc">No baile, Aurélia obriga Fernando a valsar para manter as aparências. O contato físico e a paixão reprimida explodem — Aurélia desmaia nos braços dele. O corpo diz o que o orgulho proíbe. Cena de maior tensão emocional da obra.</div></div></div>
+      <div class="chap-row"><div class="chap-tag">Parte IV</div><div><div class="chap-title">A transformação de Fernando</div><div class="chap-desc">Fernando trabalha com afinco, vende pertences pessoais, usa a venda da concessão de minas de cobre. Reúne o cheque de 80 contos (nunca descontado) + 21:084$710 em dinheiro com juros exatos.</div></div></div>
+      <div class="chap-row"><div class="chap-tag">Final</div><div><div class="chap-title">Resgate e reconciliação</div><div class="chap-desc">Fernando devolve tudo e diz: "Reassumi a minha liberdade, e a posse de mim mesmo." Pede o divórcio. Aurélia percebe que o homem fútil morreu — se ajoelha, confessa o amor, mostra o testamento escrito na noite de núpcias (deixando tudo para ele). O livro encerra: "As cortinas cerraram-se… cantavam o hino misterioso do santo amor conjugal."</div></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">A noite de núpcias — cena mais importante</div><div class="sec-line"></div></div>
+    <div class="card" style="border-left:4px solid #E24B4A;border-radius:0 var(--r-lg) var(--r-lg) 0">
+      <div class="badge badge-r">Ponto crucial da obra</div>
+      <div class="card-title">O que acontece exatamente</div>
+      <p style="font-size:13px;color:var(--text-s);line-height:1.75">Fernando descobre que a misteriosa noiva rica é Aurélia — a mesma mulher que abandonou por dinheiro. Antes que ele processe o choque, ela joga aos seus pés o cheque de 80 contos e declara: você foi comprado da mesma forma que me vendeu por um dote. Serão casados para a sociedade, mas viverão separados dentro de casa. Fernando não diz uma palavra. Aceita em silêncio.</p>
+      <div class="tl-box">Por que esse silêncio importa: ao aceitar sem se defender, Fernando inicia involuntariamente seu processo de redenção. O silêncio é a primeira demonstração de que existe algo mais do que vaidade dentro dele.</div>
+    </div>
+    <!-- KIDS VERSION -->
+    <div class="kids-card" style="margin-top:12px">
+      <div class="kids-card-title"><span class="ke">😱</span> Entendendo essa cena</div>
+      <p>Imagina: você vai a um casamento e só descobre quem é o noivo/a noiva na cerimônia. Pois é isso que aconteceu com o Fernando!</p>
+      <p>Ele pensava que ia casar com uma moça rica misteriosa… e aí, de repente: era a <strong>Aurélia</strong> — a mesma que ele tinha largado porque era pobre!</p>
+      <p>Ela jogou um cheque cheio de dinheiro nos pés dele e disse: <em>"Te comprei! Agora você sabe como eu me senti quando você me vendeu por dinheiro!"</em></p>
+      <div class="kids-highlight">🔑 O silêncio do Fernando é importante: ele não gritou, não saiu correndo. Ficou quieto. Isso mostra que no fundo ele sabia que merecia essa punição.</div>
+    </div>
+  </div>
+</div><!-- /t1 -->
+
+<!-- ══════════════════ TAB 2: PERSONAGENS ══════════════════ -->
+<div id="t2" class="panel">
+
+  <div class="kids-card d1">
+    <div class="kids-card-title"><span class="ke">🎭</span> Quem são as pessoas da história?</div>
+    <ul class="kids-steps">
+      <li data-n="👩">A <strong>Aurélia</strong> é a mocinha (mas com um plano de vingança!)</li>
+      <li data-n="👨">O <strong>Fernando</strong> é o moço que errou e precisou se redimir</li>
+      <li data-n="👴">O <strong>Sr. Lemos</strong> é o tio de Aurélia que pensa que tudo tem preço</li>
+      <li data-n="👩‍🦳">A <strong>D. Firmina</strong> é a amiga fiel de Aurélia</li>
+      <li data-n="💁">A <strong>Adelaide</strong> é a moça rica que Fernando escolheu no lugar de Aurélia</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Aurélia Camargo — protagonista</div><div class="sec-line"></div></div>
+    <div class="g2">
+      <div class="char-card d1">
+        <div class="char-avatar av-p">AC</div>
+        <div class="char-name">Aurélia Camargo</div>
+        <div class="char-role">Protagonista · A Senhora</div>
+        <div class="trait">Rica, inteligente, sarcástica e determinada — a mais complexa de Alencar</div>
+        <div class="trait">Usa o dinheiro como arma contra a sociedade que a corrompe</div>
+        <div class="trait">Ama Fernando profundamente, mas o orgulho fala mais alto</div>
+        <div class="trait">Inverte o papel social: ela é a compradora, não a comprada</div>
+        <div class="trait">Evolui de vingativa e fria a vulnerável e amorosa</div>
+        <div class="trait">Símbolo da mulher autônoma muito à frente de seu tempo</div>
+      </div>
+      <div>
+        <div class="info-strip d1"><strong>Fase 1 — jovem e pobre:</strong> Apaixonada, vulnerável, ingênua. Ama Fernando de verdade. Sofre o abandono e assiste à morte da mãe na miséria. A dor a endurece.</div>
+        <div class="info-strip d2"><strong>Fase 2 — milionária:</strong> Fria, sarcástica, poderosa. Usa o dinheiro como escudo. Cota pretendentes em contos de réis. O orgulho é sua armadura.</div>
+        <div class="info-strip d3"><strong>Fase 3 — casada:</strong> Atormentada. Ainda ama Fernando, mas a raiva e o orgulho bloqueiam qualquer aproximação.</div>
+        <div class="info-strip d4"><strong>Fase 4 — redimida:</strong> Humilde. Quando Fernando devolve o dinheiro, o orgulho colapsa. Ela se ajoelha — o momento mais poderoso da obra.</div>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:1.5rem"><div class="sec-label">Intensidade por fase</div><div class="sec-line"></div></div>
+    <div class="phase-bar-wrap"><div class="phase-label"><span>Amor por Fernando</span><span>altíssimo sempre</span></div><div class="bar-track"><div class="bar-fill bar-p" style="--w:92%;width:0"></div></div></div>
+    <div class="phase-bar-wrap"><div class="phase-label"><span>Orgulho como barreira</span><span>decresce no final</span></div><div class="bar-track"><div class="bar-fill bar-a" style="--w:78%;width:0"></div></div></div>
+    <div class="phase-bar-wrap"><div class="phase-label"><span>Poder financeiro</span><span>constante</span></div><div class="bar-track"><div class="bar-fill bar-t" style="--w:95%;width:0"></div></div></div>
+    <div class="phase-bar-wrap"><div class="phase-label"><span>Vulnerabilidade visível</span><span>cresce ao longo da obra</span></div><div class="bar-track"><div class="bar-fill bar-r" style="--w:60%;width:0"></div></div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Fernando Seixas — arco de redenção</div><div class="sec-line"></div></div>
+    <div class="char-card" style="margin-bottom:1rem">
+      <div class="char-avatar av-a">FS</div>
+      <div class="char-name">Fernando Seixas</div>
+      <div class="char-role">Deuteragonista · O homem que cai e se levanta</div>
+    </div>
+    <div class="tl-wrap">
+      <div class="tl-item d1">
+        <div class="tl-dot dot-r"></div>
+        <div class="tl-tag tag-r">1. A queda moral</div>
+        <div class="tl-title">Abandona Aurélia pelo dote de Adelaide</div>
+        <div class="tl-body">Jornalista e funcionário público brilhante, mas com fraqueza fatal: o luxo e o status da corte carioca. Escolhe Adelaide Amaral e seus 30 contos em vez do amor.</div>
+      </div>
+      <div class="tl-item d2">
+        <div class="tl-dot dot-a"></div>
+        <div class="tl-tag tag-a">2. O golpe do destino</div>
+        <div class="tl-title">A noite de núpcias com Aurélia</div>
+        <div class="tl-body">Aceita casar com uma noiva anônima rica. Na cerimônia descobre que é Aurélia. O cheque de 80 contos jogado a seus pés. Não reage — aceita em silêncio.</div>
+        <div class="tl-box">O silêncio de Fernando é a semente da redenção: quem ainda tem vaidade reage. Ele não reage porque, no fundo, sabe que merece.</div>
+      </div>
+      <div class="tl-item d3">
+        <div class="tl-dot dot-p"></div>
+        <div class="tl-tag tag-p">3. A penitência voluntária</div>
+        <div class="tl-title">Suporta o sarcasmo sem ceder</div>
+        <div class="tl-body">Aguenta ser chamado de "escravo branco". Guarda todos os itens de luxo intocados nas gavetas. Não usa absolutamente nada — escolhe sentir a dor completa.</div>
+      </div>
+      <div class="tl-item d4">
+        <div class="tl-dot dot-b"></div>
+        <div class="tl-tag tag-b">4. A transformação pelo trabalho</div>
+        <div class="tl-title">Abandona a futilidade, trabalha com afinco</div>
+        <div class="tl-body">Vende pertences pessoais, economiza rigorosamente, aproveita a venda da concessão de minas de cobre. O trabalho como redenção moral — ideia central do século XIX.</div>
+      </div>
+      <div class="tl-item d5">
+        <div class="tl-dot dot-t"></div>
+        <div class="tl-tag tag-t">5. A redenção plena</div>
+        <div class="tl-title">Devolve tudo — com juros — e pede o divórcio</div>
+        <div class="tl-body">Reúne o cheque de 80 contos (nunca descontado) + 21:084$710. No toucador de Aurélia, diz: <em>"Reassumi a minha liberdade, e a posse de mim mesmo."</em> Pede o divórcio. É esse ato que reconquista Aurélia.</div>
+      </div>
+    </div>
+
+    <!-- KIDS timeline -->
+    <div class="kids-card" style="margin-top:12px">
+      <div class="kids-card-title"><span class="ke">📈</span> A jornada do Fernando em passos simples</div>
+      <ul class="kids-steps">
+        <li data-n="❌">Errou: largou a Aurélia por dinheiro</li>
+        <li data-n="😰">Levou um susto: descobriu que a noiva misteriosa era ela!</li>
+        <li data-n="🤐">Ficou quieto: aceitou a punição sem reclamar</li>
+        <li data-n="💪">Mudou: começou a trabalhar de verdade, sem depender dela</li>
+        <li data-n="💝">Se redimiu: devolveu TUDO com juros e pediu para sair do casamento</li>
+      </ul>
+      <div class="kids-highlight">🌟 Paradoxo legal: Foi exatamente quando ele quis ir embora que ela quis ficar! Porque aí ela viu que ele mudou de verdade.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Comparativo direto</div><div class="sec-line"></div></div>
+    <div class="compare-wrap">
+      <div class="compare-row cr-head"><div></div><div style="color:#3C3489;font-weight:700">Aurélia Camargo</div><div style="color:#633806;font-weight:700">Fernando Seixas</div></div>
+      <div class="compare-row"><div class="cr-key">Papel inicial</div><div class="cr-v1">Dominadora, compradora, juíza</div><div class="cr-v2">Dominado, comprado, réu</div></div>
+      <div class="compare-row"><div class="cr-key">Arma principal</div><div class="cr-v1">Dinheiro e sarcasmo</div><div class="cr-v2">Silêncio e resignação</div></div>
+      <div class="compare-row"><div class="cr-key">Fraqueza central</div><div class="cr-v1">O orgulho que bloqueia o amor</div><div class="cr-v2">A vaidade e o culto ao luxo</div></div>
+      <div class="compare-row"><div class="cr-key">Ponto de virada</div><div class="cr-v1">Vê Fernando devolver o dinheiro</div><div class="cr-v2">Decisão de trabalhar e se redimir</div></div>
+      <div class="compare-row"><div class="cr-key">Ato final</div><div class="cr-v1">Se ajoelha e confessa o amor</div><div class="cr-v2">Devolve tudo e pede o divórcio</div></div>
+      <div class="compare-row"><div class="cr-key">Evolução</div><div class="cr-v1">De vingativa a humilde</div><div class="cr-v2">De fútil a honrado</div></div>
+      <div class="compare-row"><div class="cr-key">Simbolismo</div><div class="cr-v1">Mulher que rompe o papel social</div><div class="cr-v2">Homem que precisa cair para crescer</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Personagens secundários</div><div class="sec-line"></div></div>
+    <div class="g2">
+      <div class="char-card d1">
+        <div class="char-avatar av-g">SL</div>
+        <div class="char-name">Sr. Lemos</div>
+        <div class="char-role">Tutor de Aurélia</div>
+        <div class="trait">Encarnação do capitalismo burguês mais cru</div>
+        <div class="trait">Frase símbolo: "O que é esta vida senão uma quitanda?"</div>
+        <div class="trait">Para ele toda relação é transação — sem exceção</div>
+        <div class="trait">Negocia a "compra" de Seixas com naturalidade total</div>
+        <div class="trait">Representa o sistema que transformou o casamento em mercado</div>
+      </div>
+      <div class="char-card d2">
+        <div class="char-avatar av-g">DF</div>
+        <div class="char-name">D. Firmina Mascarenhas</div>
+        <div class="char-role">Confidente de Aurélia</div>
+        <div class="trait">Parente que mora com Aurélia como "guarda-moça"</div>
+        <div class="trait">Testemunha dos conflitos internos da protagonista</div>
+        <div class="trait">Representa a mulher resignada ao papel social tradicional</div>
+        <div class="trait">Contraste direto com a autonomia radical de Aurélia</div>
+      </div>
+      <div class="char-card d3">
+        <div class="char-avatar av-g">AA</div>
+        <div class="char-name">Adelaide Amaral</div>
+        <div class="char-role">A rival</div>
+        <div class="trait">Moça rica com dote de 30 contos de réis</div>
+        <div class="trait">Fernando a escolheu no lugar de Aurélia</div>
+        <div class="trait">Simboliza a opção pelo interesse material</div>
+        <div class="trait">Aparece pouco, mas é crucial como símbolo da traição</div>
+      </div>
+      <div class="char-card d4">
+        <div class="char-avatar av-g">Fam</div>
+        <div class="char-name">D. Camila, Mariquinhas, Nicota</div>
+        <div class="char-role">Família de Fernando</div>
+        <div class="trait">Mãe e irmãs de Fernando — dependem dele financeiramente</div>
+        <div class="trait">São o motivo "humanizador" do interesse de Fernando</div>
+        <div class="trait">Ele não age por ganância pura — quer sustentar a família</div>
+        <div class="trait">Isso torna Fernando menos vilão e mais produto do sistema</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /t2 -->
+
+<!-- ══════════════════ TAB 3: TEMAS ══════════════════ -->
+<div id="t3" class="panel">
+
+  <div class="kids-card d1">
+    <div class="kids-card-title"><span class="ke">💡</span> O que o livro quer nos ensinar?</div>
+    <p>Todo livro tem uma <strong>mensagem</strong>. Em "Senhora", Alencar queria mostrar que as pessoas na época estavam <em>erradas</em> em tratar o casamento como um negócio.</p>
+    <ul class="kids-steps">
+      <li data-n="💰">O dinheiro não deve mandar no amor</li>
+      <li data-n="👩">Mulheres merecem respeito e autonomia</li>
+      <li data-n="🏆">Trabalho honesto é mais nobre que riqueza fácil</li>
+      <li data-n="😤">O orgulho atrapalha a felicidade</li>
+      <li data-n="✨">A aparência e a realidade são coisas diferentes</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Temas centrais</div><div class="sec-line"></div></div>
+    <div class="g3">
+      <div class="theme-cell d1"><div class="theme-cell-icon tc-p">$</div><div class="theme-cell-title">Mercado matrimonial</div><div class="theme-cell-body">O casamento como contrato financeiro. Os títulos das partes (Preço, Quitação, Posse, Resgate) são todos termos jurídicos — escolha deliberada de Alencar para literalizar a crítica.</div></div>
+      <div class="theme-cell d2"><div class="theme-cell-icon tc-r">vs</div><div class="theme-cell-title">Dinheiro vs. amor</div><div class="theme-cell-body">O capital corrompe Fernando, contamina o casamento. Mas no final o amor vence. O dinheiro não pode comprar o que Fernando devolve: a própria dignidade.</div></div>
+      <div class="theme-cell d3"><div class="theme-cell-icon tc-a">inv</div><div class="theme-cell-title">Inversão de papéis</div><div class="theme-cell-body">Aurélia assume o papel de compradora — exclusivamente masculino na época. Ela decide, negocia, controla. Pioneiro na literatura brasileira sobre autonomia feminina.</div></div>
+      <div class="theme-cell d4"><div class="theme-cell-icon tc-t">org</div><div class="theme-cell-title">Orgulho como barreira</div><div class="theme-cell-body">O conflito central é interno: o orgulho de Aurélia impede o amor; o de Fernando impede a rendição. Só quando ambos cedem o amor se realiza.</div></div>
+      <div class="theme-cell d5"><div class="theme-cell-icon tc-b">↗</div><div class="theme-cell-title">Redenção pelo trabalho</div><div class="theme-cell-body">Fernando só recupera a dignidade ao ganhar o próprio dinheiro. O trabalho como regeneração moral — contraponto ao ócio da elite que depende de dotes.</div></div>
+      <div class="theme-cell d6"><div class="theme-cell-icon tc-g">ap</div><div class="theme-cell-title">Aparência vs. realidade</div><div class="theme-cell-body">Para o Rio de Janeiro, o casal perfeito. Por dentro, quartos separados e guerra fria. Alencar critica a hipocrisia social que todos mantêm às custas da verdade interior.</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Romantismo ou Realismo?</div><div class="sec-line"></div></div>
+    <div class="g2">
+      <div class="card d1" style="border-left:4px solid #7F77DD;border-radius:0 var(--r-lg) var(--r-lg) 0">
+        <div class="badge badge-p">Elementos românticos</div>
+        <div class="trait">O amor vence o capitalismo no final — resolução romântica</div>
+        <div class="trait">Aurélia é fisicamente idealizada — beleza perfeita</div>
+        <div class="trait">Final feliz e moralizante — o bem triunfa</div>
+        <div class="trait">Sentimentalismo exacerbado nas descrições</div>
+        <div class="trait">Narrador onisciente com tom moralizante explícito</div>
+        <div class="trait">O amor como força redentora universal</div>
+      </div>
+      <div class="card d2" style="border-left:4px solid #EF9F27;border-radius:0 var(--r-lg) var(--r-lg) 0">
+        <div class="badge badge-a">Elementos proto-realistas</div>
+        <div class="trait">Personagens com falhas psicológicas reais e contradições</div>
+        <div class="trait">Crítica social explícita e detalhada ao sistema burguês</div>
+        <div class="trait">Análise do comportamento humano diante do capital</div>
+        <div class="trait">O capitalismo como força corruptora de caráter</div>
+        <div class="trait">Ambientação urbana contemporânea e realista</div>
+        <div class="trait">Títulos com vocabulário jurídico-comercial — distanciamento irônico</div>
+      </div>
+    </div>
+    <div class="answer-box">
+      <div class="answer-box-label">resposta certa para a prova</div>
+      <p>Senhora é Romantismo com características que antecipam o Realismo — uma obra de transição. O amor ainda vence (romântico), mas a crítica à burguesia e a complexidade psicológica dos personagens apontam para o que viria com Machado de Assis em 1881.</p>
+    </div>
+
+    <!-- KIDS VERSION -->
+    <div class="kids-card" style="margin-top:12px">
+      <div class="kids-card-title"><span class="ke">🤓</span> Romantismo vs Realismo — de um jeito fácil</div>
+      <p><strong>Romantismo</strong> é como uma novela romântica: tudo muito bonito, final feliz, amor que vence tudo.</p>
+      <p><strong>Realismo</strong> é como um documentário: mostra a vida como ela é de verdade, com problemas reais, pessoas com defeitos.</p>
+      <div class="kids-highlight">📌 "Senhora" tem os dois! É como uma novela que ao mesmo tempo critica problemas reais da sociedade. Por isso dizemos que é uma "obra de transição".</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Estilo narrativo de Alencar</div><div class="sec-line"></div></div>
+    <div class="g2">
+      <div class="info-strip d1"><strong>Narrador onisciente em 3ª pessoa:</strong> Sabe os pensamentos mais íntimos de todos. Isso cria a ironia central: o leitor sabe a verdade enquanto eles mentem um para o outro com perfeição social.</div>
+      <div class="info-strip d2"><strong>Vocabulário comercial como recurso literário:</strong> Usar termos de contabilidade dentro de um romance de amor cria estranhamento — o leitor sente o absurdo de tratar sentimentos com linguagem de mercado.</div>
+      <div class="info-strip d3"><strong>Flashbacks estratégicos:</strong> O passado de Aurélia é revelado gradualmente. Isso transforma a "vilã" em vítima — virada narrativa sofisticada que muda toda a perspectiva do leitor.</div>
+      <div class="info-strip d4"><strong>Simbolismo nos objetos:</strong> O cheque nunca descontado, as gavetas com itens intocados, o testamento da noite de núpcias, a valsa e o desmaio — cada objeto carrega peso simbólico preciso.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Alencar na literatura brasileira</div><div class="sec-line"></div></div>
+    <div class="card">
+      <div class="ctx-row"><div class="ctx-key">Fase indianista</div><div class="ctx-val">O Guarani (1857), Iracema (1865) — glorificação do índio e da natureza. Nação brasileira como síntese de índio e europeu.</div></div>
+      <div class="ctx-row"><div class="ctx-key">Fase regional</div><div class="ctx-val">O Gaúcho (1870), O Sertanejo (1875) — costumes e tipos humanos das diversas regiões do Brasil.</div></div>
+      <div class="ctx-row"><div class="ctx-key">Fase urbana</div><div class="ctx-val">Lucíola (1862), Diva (1864), Senhora (1875) — a sociedade burguesa carioca. Senhora é o ponto mais alto e maduro dessa fase.</div></div>
+      <div class="ctx-row"><div class="ctx-key">Posição histórica</div><div class="ctx-val">Fundador do romance brasileiro moderno. Rivalizava com Machado de Assis sobre o uso do português. Morreu em 1877 — dois anos após publicar Senhora.</div></div>
+    </div>
+  </div>
+</div><!-- /t3 -->
+
+<!-- ══════════════════ TAB 4: CITAÇÕES ══════════════════ -->
+<div id="t4" class="panel">
+
+  <div class="kids-card d1">
+    <div class="kids-card-title"><span class="ke">✍️</span> Por que decorar frases do livro?</div>
+    <p>Nas provas de literatura, você pode usar <strong>frases exatas</strong> do livro para mostrar que estudou de verdade! Cada frase abaixo tem uma explicação para você entender o que ela quer dizer.</p>
+    <div class="kids-highlight">💡 Dica: Você não precisa decorar a frase inteira. Só o começo já basta para mostrar que conhece o livro!</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Citações essenciais com análise</div><div class="sec-line"></div></div>
+
+    <div class="quote-item ql-p d1">
+      <div class="q-text">Vale bem como noivo cem contos de réis; mas eu tenho dinheiro para pagar um marido de maior preço, Lísia; não me contento com esse.</div>
+      <div class="q-ctx">Aurélia cotando pretendentes · Capítulo I · Tom da obra inteira</div>
+      <div class="q-why"><strong>Análise:</strong> A primeira cena já anuncia tudo. Aurélia usa linguagem de mercado para pessoas. "Marido de maior preço" é simultaneamente vingança, crítica social e apresentação de caráter. O leitor entende que ela está dentro do sistema que critica — e usa isso.</div>
+    </div>
+
+    <div class="quote-item ql-a d2">
+      <div class="q-text">Desejo como é natural obter o que pretendo, o mais barato possível; mas o essencial é obter; e portanto até metade do que possuo, não faço questão de preço. É a minha felicidade que vou comprar.</div>
+      <div class="q-ctx">Aurélia explicando o plano a Lemos · Capítulo IV</div>
+      <div class="q-why"><strong>Análise:</strong> A ironia máxima da obra. "Felicidade" e "comprar" na mesma frase — a lógica mercantil invadindo o vocabulário do amor. Aurélia sabe o absurdo do que faz, mas usa as ferramentas do sistema para combatê-lo por dentro.</div>
+    </div>
+
+    <div class="quote-item ql-g d3">
+      <div class="q-text">O que é esta vida senão uma quitanda?</div>
+      <div class="q-ctx">Sr. Lemos · Visão de mundo do tutor</div>
+      <div class="q-why"><strong>Análise:</strong> Resume a filosofia que Alencar critica. "Quitanda" (feira, mercado) como metáfora da vida humana inteira. Para Lemos não há exceção — amor, casamento, família: tudo é transação. É o extremo lógico do capitalismo sem escrúpulos.</div>
+    </div>
+
+    <div class="quote-item ql-r d4">
+      <div class="q-text">Outrora atava-se o cadáver ao homicida, para expiação da culpa; o senhor matou-me o coração; era justo que o prendesse ao despojo de sua vítima.</div>
+      <div class="q-ctx">Aurélia a Fernando · Momento de expiação dentro do casamento</div>
+      <div class="q-why"><strong>Análise:</strong> Imagem da punição romana. Fernando assassinou o coração de Aurélia — agora está preso ao "cadáver" desse amor morto. A fala mais poética e sombria do livro, e a mais honesta sobre a dor dela.</div>
+    </div>
+
+    <div class="quote-item ql-t d5">
+      <div class="q-text">Reassumi a minha liberdade, e a posse de mim mesmo.</div>
+      <div class="q-ctx">Fernando ao devolver o dinheiro · Parte IV · Clímax moral</div>
+      <div class="q-why"><strong>Análise:</strong> A frase mais importante do arco de Fernando. "Posse de mim mesmo" ecoa o título da Parte III — mas agora é autoposse, não domínio do outro. A liberdade aqui é moral, não jurídica. É o ápice da redenção.</div>
+    </div>
+
+    <div class="quote-item ql-p d6">
+      <div class="q-text">As cortinas cerraram-se, e as auras da noite, acariciando o seio das flores, cantavam o hino misterioso do santo amor conjugal.</div>
+      <div class="q-ctx">Última frase do livro · A consumação do casamento real</div>
+      <div class="q-why"><strong>Análise:</strong> Final eufemístico e poético — a linguagem mais distante possível da linguagem comercial das partes anteriores. A consumação do casamento genuíno fecha o ciclo: a primeira noite de núpcias foi fria e mercantil; esta é a verdadeira primeira noite.</div>
+    </div>
+
+    <div class="quote-item ql-b" style="animation-delay:.35s">
+      <div class="q-text">O casamento, desde que não lhe trouxesse posição brilhante e riqueza, era para ele nada menos que um desastre.</div>
+      <div class="q-ctx">Narrador descrevendo Fernando · Flashback do Cap. VI</div>
+      <div class="q-why"><strong>Análise:</strong> O narrador expõe a mentalidade de Fernando sem julgá-lo diretamente. Revela que Fernando não é vilão único: é produto de uma sociedade que ensina que casamento sem dinheiro é fracasso.</div>
+    </div>
+  </div>
+</div><!-- /t4 -->
+
+<!-- ══════════════════ TAB 5: CONTEXTO ══════════════════ -->
+<div id="t5" class="panel">
+
+  <div class="kids-card d1">
+    <div class="kids-card-title"><span class="ke">🏛️</span> Como era o Brasil em 1875?</div>
+    <p>Para entender o livro, você precisa saber como as pessoas viviam nessa época.</p>
+    <ul class="kids-steps">
+      <li data-n="👑">O Brasil tinha um imperador: D. Pedro II. Era uma monarquia!</li>
+      <li data-n="🎩">As pessoas ricas tentavam imitar os europeus: roupas, festas, moda francesa</li>
+      <li data-n="👩">Mulheres <strong>não podiam</strong> trabalhar, votar, nem assinar nada sem autorização do marido</li>
+      <li data-n="💒">Casamento era um <strong>negócio</strong>: as famílias negociavam dotes (dinheiro que a noiva trazia)</li>
+      <li data-n="⛓️">Brasil ainda tinha escravidão — Aurélia chama Fernando de "escravo branco" de propósito!</li>
+    </ul>
+    <div class="kids-highlight">🤯 Incrível né? Aurélia ter dinheiro próprio e tomar decisões sozinha era MUITO revolucionário para a época!</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">O Brasil de 1875</div><div class="sec-line"></div></div>
+    <div class="g2">
+      <div class="card d1">
+        <div class="badge badge-a">Contexto social</div>
+        <div class="card-title">O Rio de Janeiro imperial</div>
+        <div class="trait">Capital do Império de D. Pedro II — tentava imitar Paris</div>
+        <div class="trait">Bailes, teatros, salões elegantes, moda europeia como status</div>
+        <div class="trait">Sob a fachada: sociedade profundamente desigual e escravocrata</div>
+        <div class="trait">Burguesia emergente imitava a aristocracia europeia</div>
+        <div class="trait">O "bom casamento" era a principal estratégia de ascensão social</div>
+      </div>
+      <div class="card d2">
+        <div class="badge badge-r">Contexto jurídico</div>
+        <div class="card-title">O papel legal da mulher</div>
+        <div class="trait">Mulheres não podiam trabalhar sem autorização do marido ou tutor</div>
+        <div class="trait">Não podiam votar, assinar contratos ou administrar bens</div>
+        <div class="trait">Eram dependentes legais absolutas — objetos de negociação</div>
+        <div class="trait">A herança de Aurélia é subversiva: ela tem autonomia real</div>
+        <div class="trait">Por isso ela é tão revolucionária — não deveria poder existir assim</div>
+      </div>
+      <div class="card d3">
+        <div class="badge badge-g">O sistema de dotes</div>
+        <div class="card-title">Como funcionava o mercado matrimonial</div>
+        <div class="trait">Famílias ricas "negociavam" filhas com dotes em dinheiro</div>
+        <div class="trait">Homens sem renda buscavam ativamente mulheres com patrimônio</div>
+        <div class="trait">O amor era considerado secundário — estabilidade financeira era tudo</div>
+        <div class="trait">Fernando agindo assim não era exceção — era a norma da época</div>
+        <div class="trait">Alencar expõe isso com precisão clínica para criticá-lo</div>
+      </div>
+      <div class="card d4">
+        <div class="badge badge-t">Contexto literário</div>
+        <div class="card-title">Transição Romantismo → Realismo</div>
+        <div class="trait">O Romantismo estava no ocaso quando Senhora foi publicado</div>
+        <div class="trait">O Realismo chegaria em 1881 com Machado de Assis</div>
+        <div class="trait">Senhora é publicado exatamente nessa fronteira — obra de transição</div>
+        <div class="trait">Alencar já sentia que a literatura precisava ir além dos amores ideais</div>
+        <div class="trait">Por isso Senhora tem elementos proto-realistas tão marcados</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Comparação com outras obras</div><div class="sec-line"></div></div>
+    <div class="compare-wrap">
+      <div class="compare-row cr-head"><div>Obra</div><div>Protagonista feminina</div><div>Final</div></div>
+      <div class="compare-row"><div class="cr-key">Senhora (1875) — Alencar</div><div class="cr-v1">Ativa, compradora, autônoma — subverte o papel feminino</div><div class="cr-v2">Feliz após redenção — amor vence o dinheiro</div></div>
+      <div class="compare-row"><div class="cr-key">Lucíola (1862) — Alencar</div><div class="cr-v1">Prostituta que se apaixona — vítima da hipocrisia social</div><div class="cr-v2">Trágico — ela morre</div></div>
+      <div class="compare-row"><div class="cr-key">Iracema (1865) — Alencar</div><div class="cr-v1">Índia que se sacrifica pelo amor — passiva e idealizada</div><div class="cr-v2">Trágico — ela morre</div></div>
+      <div class="compare-row"><div class="cr-key">A Moreninha (1844) — Macedo</div><div class="cr-v1">Carolina — passiva, típica heroína romântica convencional</div><div class="cr-v2">Feliz convencional — sem crítica social</div></div>
+    </div>
+  </div>
+</div><!-- /t5 -->
+
+<!-- ══════════════════ TAB 6: SIMULADO ══════════════════ -->
+<div id="t6" class="panel">
+
+  <div class="kids-card d1">
+    <div class="kids-card-title"><span class="ke">📝</span> Hora de testar o que você aprendeu!</div>
+    <p>Clique em cada pergunta para ver a resposta. Se você conseguir explicar com suas próprias palavras depois de ler, você já sabe o suficiente! 💪</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Simulado completo — 10 questões</div><div class="sec-line"></div></div>
+
+    <div class="qa-card d1">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">01</div>
+        <div class="qa-q">O que motivou Aurélia a comprar Fernando Seixas como marido?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">Aurélia foi abandonada por Fernando quando era pobre — ele a trocou por Adelaide Amaral e seus 30 contos de dote. Após herdar a fortuna do avô Lourenço Camargo, Aurélia age por três razões simultâneas: <strong>vingança</strong> (devolver a humilhação que sofreu), <strong>teste</strong> (ver se Fernando ainda possui alguma honra) e <strong>amor reprimido</strong> (na esperança de recuperar o que perdeu). Não é só raiva: é a tentativa tortuosa de um amor que não soube morrer.</div>
+      </div>
+    </div>
+
+    <div class="qa-card d2">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">02</div>
+        <div class="qa-q">O que significam as quatro partes do livro e por que os títulos são comerciais?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">Alencar escolheu deliberadamente termos jurídico-financeiros para nomear as partes de um romance de amor. <strong>Preço:</strong> o valor pago para "adquirir" Fernando. <strong>Quitação:</strong> o acerto moral dentro do casamento — a "fatura" emocional sendo cobrada. <strong>Posse:</strong> o casamento efetivo como domínio de um sobre o outro. <strong>Resgate:</strong> Fernando resgata sua honra devolvendo o dinheiro; Aurélia resgata o amor abandonando o orgulho. Os títulos dizem que o casamento na burguesia carioca havia virado um mercado — e é exatamente isso que Alencar quer que o leitor sinta.</div>
+      </div>
+    </div>
+
+    <div class="qa-card d3">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">03</div>
+        <div class="qa-q">Como Fernando Seixas se transforma ao longo do romance?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">Fernando passa por cinco etapas: (1) <strong>Queda moral</strong> — abandona Aurélia pelo dote. (2) <strong>Golpe do destino</strong> — descobre que a noiva comprada é Aurélia; aceita em silêncio. (3) <strong>Penitência voluntária</strong> — suporta o sarcasmo, recusa usar qualquer item pago com o dinheiro dela. (4) <strong>Transformação pelo trabalho</strong> — abandona a futilidade, trabalha, usa a concessão de minas de cobre. (5) <strong>Redenção plena</strong> — devolve o cheque + 21:084$710 com juros, pede o divórcio. O paradoxo central: ao pedir o divórcio (renunciar a Aurélia) é que a conquista de volta.</div>
+      </div>
+    </div>
+
+    <div class="qa-card d4">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">04</div>
+        <div class="qa-q">Por que Aurélia é considerada uma personagem feminina revolucionária para a época?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">Em 1875, mulheres no Brasil não podiam trabalhar, votar, assinar contratos ou administrar bens sem autorização. Aurélia subverte isso em todas as dimensões: ela <strong>herda e administra sozinha</strong> uma fortuna; toma a <strong>decisão do casamento</strong> unilateralmente; assume o papel de <strong>compradora</strong> (exclusivamente masculino); controla toda a dinâmica doméstica e social. Ela é ativa onde as mulheres eram passivas, dominante onde eram dominadas — pioneira da autonomia feminina na literatura brasileira.</div>
+      </div>
+    </div>
+
+    <div class="qa-card d5">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">05</div>
+        <div class="qa-q">Senhora é Romantismo ou Realismo? Justifique com argumentos dos dois lados.</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner"><strong>É Romantismo com elementos proto-realistas</strong> — obra de transição. Elementos românticos: o amor vence o capitalismo; Aurélia é fisicamente idealizada; há sentimentalismo exacerbado; narrador moralizante; final feliz. Elementos que antecipam o Realismo: personagens psicologicamente complexos com falhas reais; crítica social detalhada ao sistema burguês; análise do comportamento humano diante do dinheiro; os títulos com vocabulário jurídico-comercial criam distanciamento irônico. Resposta correta: é Romantismo, mas com características que anunciam o Realismo que chegaria com Machado de Assis em 1881.</div>
+      </div>
+    </div>
+
+    <div class="qa-card d6">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">06</div>
+        <div class="qa-q">O que acontece na noite de núpcias e por que é o momento mais importante da obra?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">Fernando descobre que a noiva anônima é Aurélia. Ela joga o cheque de 80 contos a seus pés e declara que o comprou como mercadoria, da mesma forma que ele a tinha vendido. Viverão como casal para a sociedade, mas em quartos separados. É o momento mais importante porque: (1) revela toda a extensão da vingança de Aurélia; (2) define a dinâmica de poder que moverá todo o romance; (3) o silêncio de Fernando planta a semente de sua redenção; e (4) estabelece o paradoxo central: ela o possui legalmente mas ele possui a dignidade que ela perdeu ao comprar um ser humano.</div>
+      </div>
+    </div>
+
+    <div class="qa-card d7">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">07</div>
+        <div class="qa-q">Qual é o papel do Sr. Lemos na obra e o que ele representa?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">Lemos é o tutor e tio de Aurélia e representa o capitalismo burguês em sua forma mais crua — sem conflito moral. Para ele toda relação humana é transação financeira: "O que é esta vida senão uma quitanda?" É importante porque: (1) executa o plano de Aurélia como qualquer negócio ordinário; (2) demonstra que o problema não é individual — a sociedade inteira pensa assim; (3) sua naturalidade ao negociar Fernando revela a normalização do casamento-mercado; e (4) contrasta com Aurélia, que usa a mesma lógica mercantil mas sente a contradição do que faz. Lemos representa o sistema; Aurélia representa alguém usando o sistema para expor o sistema.</div>
+      </div>
+    </div>
+
+    <div class="qa-card" style="animation-delay:.25s">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">08</div>
+        <div class="qa-q">Como a cena da valsa e do desmaio funciona simbolicamente?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">É o momento em que o corpo diz o que o orgulho proíbe. Para manter as aparências no baile, Aurélia obriga Fernando a valsar. O contato físico — proibido no cotidiano de quartos separados — e a paixão reprimida explodem. Aurélia desmaia nos braços dele. O desmaio simboliza: (1) a ruptura da armadura de orgulho de Aurélia — ela perde o controle; (2) a impossibilidade de suprimir o amor por mais tempo; e (3) a máxima contradição da "Posse" — ela o possui legalmente mas está perdendo a posse de si mesma. É o ponto de inflexão emocional que anuncia o desfecho.</div>
+      </div>
+    </div>
+
+    <div class="qa-card" style="animation-delay:.3s">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">09</div>
+        <div class="qa-q">Qual é o papel do dinheiro no desfecho do romance?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">O dinheiro é o obstáculo que precisa ser eliminado para que o amor seja possível. Enquanto Fernando for devedor — financeira e moralmente — qualquer aproximação estará contaminada pela relação de poder. Ao devolver o valor exato com juros (21:084$710 + cheque de 80 contos nunca descontado), Fernando zera a dívida completamente. Só então Aurélia pode confiar que qualquer amor que Fernando demonstre é genuíno. O testamento que ela mostra (deixando tudo para ele) representa o passo final: ela renuncia ao instrumento de poder. O dinheiro sai de cena e o amor finalmente entra.</div>
+      </div>
+    </div>
+
+    <div class="qa-card" style="animation-delay:.35s">
+      <div class="qa-head" onclick="tog(this)">
+        <div class="qa-num">10</div>
+        <div class="qa-q">Qual é a crítica social central de Senhora e como ela é construída?</div>
+        <div class="qa-icon">+</div>
+      </div>
+      <div class="qa-body">
+        <div class="qa-inner">A crítica central é ao "mercado matrimonial" da sociedade burguesa carioca do século XIX. Alencar a constrói em três camadas: (1) <strong>Os títulos das partes</strong> — Preço, Quitação, Posse, Resgate são termos jurídicos usados para nomear um romance de amor, tornando explícito que o casamento é um contrato comercial. (2) <strong>A inversão de Aurélia</strong> — ao comprar Fernando, ela não cria um absurdo novo: ela torna visível o que já existe (homens compram mulheres com dotes). Ao inverter, expõe. (3) <strong>O personagem de Lemos</strong> — o tutor que negocia um ser humano como qualquer mercadoria sem nenhum conflito moral mostra que o problema é sistêmico. A crítica não é moralista — Alencar não prega. Ele constrói a situação e deixa o absurdo falar por si.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Resposta modelo para discursiva</div><div class="sec-line"></div></div>
+    <div class="model-answer">
+      <div class="model-answer-inner">
+        <div class="badge badge-p">use essa estrutura na prova</div>
+        <p>"Senhora, de José de Alencar (1875), narra a história de Aurélia Camargo, que, ao herdar uma grande fortuna, decide comprar como marido Fernando Seixas — o homem que a abandonara quando era pobre para se casar com uma moça de dote. O romance critica o casamento por conveniência na sociedade burguesa carioca do século XIX, e essa crítica está inscrita até mesmo nos títulos das quatro partes da obra — Preço, Quitação, Posse e Resgate — todos termos do vocabulário jurídico-comercial. Aurélia representa uma ruptura com o papel feminino passivo do Romantismo: ela decide, negocia e controla, assumindo o papel social reservado exclusivamente aos homens. Fernando percorre um arco de redenção moral — da futilidade ao trabalho honesto e à devolução do dinheiro com juros. No final romântico, o amor supera a lógica mercantil: Aurélia se ajoelha, Fernando é livre, e a obra encerra com a consumação do casamento verdadeiro."</p>
+      </div>
+    </div>
+  </div>
+</div><!-- /t6 -->
+
+</div><!-- /wrap -->
+
+<script>
+// Tab switching
+function tab(btn, id) {
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  const panel = document.getElementById(id);
+  panel.classList.add('on');
+  // Re-trigger bar animations
+  panel.querySelectorAll('.bar-fill').forEach((el, i) => {
+    el.style.width = '0';
+    const m = el.style.cssText.match(/--w:\s*([^;]+)/);
+    if (m) setTimeout(() => { el.style.width = m[1].trim(); }, 200 + i * 120);
+  });
+}
+
+// Accordion toggle
+function tog(head) {
+  const body = head.nextElementSibling;
+  const icon = head.querySelector('.qa-icon');
+  const isOpen = body.classList.contains('open');
+  // Close all others
+  document.querySelectorAll('.qa-body.open').forEach(b => {
+    b.classList.remove('open');
+    b.previousElementSibling.querySelector('.qa-icon').classList.remove('open');
+  });
+  if (!isOpen) {
+    body.classList.add('open');
+    icon.classList.add('open');
+  }
+}
+
+// Kids mode toggle
+function toggleKids(btn) {
+  document.body.classList.toggle('kids');
+  const isKids = document.body.classList.contains('kids');
+  // Re-trigger animations for current panel
+  document.querySelectorAll('.panel.on .anim-fadeUp, .panel.on .kids-card').forEach((el, i) => {
+    el.style.animationName = 'none';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.style.animationName = '';
+      });
+    });
+  });
+  // Re-run bars
+  document.querySelectorAll('.bar-fill').forEach((el) => {
+    el.style.width = '0';
+    const m = el.style.cssText.match(/--w:\s*([^;]+)/);
+    if (m) setTimeout(() => { el.style.width = m[1].trim(); }, 300);
+  });
+}
+
+// Intersection Observer for bar animations
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach((el, i) => {
+        setTimeout(() => {
+          const m = el.style.cssText.match(/--w:\s*([^;]+)/);
+          if (m) el.style.width = m[1].trim();
+        }, i * 130);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.phase-bar-wrap').forEach(el => barObs.observe(el));
+
+// Stagger scroll reveals
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .char-card, .theme-cell, .quote-item, .qa-card').forEach(el => {
+  revealObs.observe(el);
+});
+
+// Initial bar trigger for first visible panel
+setTimeout(() => {
+  document.querySelectorAll('#t0 .bar-fill, #t1 .bar-fill, #t2 .bar-fill').forEach((el, i) => {
+    const m = el.style.cssText.match(/--w:\s*([^;]+)/);
+    if (m) setTimeout(() => { el.style.width = m[1].trim(); }, 400 + i * 130);
+  });
+}, 100);
+</script>
+</body>
+</html>
